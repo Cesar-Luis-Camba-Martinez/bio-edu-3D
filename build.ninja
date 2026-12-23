@@ -1,0 +1,35 @@
+# Bio Edu 3D: compila el generador Java, crea modulos/catalogo.json y lo valida con Scala.
+# Uso (desde esta carpeta):
+#   ninja          compila, genera y valida
+#   ninja clean    borra build/ y el catálogo generado
+
+javac  = javac
+java   = java
+scalac = scalac
+scala  = scala
+
+rule compilar_java
+  command = mkdir -p build/java && $javac -d build/java $in && touch $out
+  description = javac $in
+
+rule generar_catalogo
+  command = $java -cp build/java bio.CatalogoModelos modulos/catalogo.json
+  description = generando modulos/catalogo.json
+
+rule validar_scala
+  command = mkdir -p build/scala && $scalac -d build/scala $in && $scala -cp build/scala bio.ValidadorCatalogo modulos/catalogo.json && touch $out
+  description = validando catálogo con Scala
+
+rule limpiar
+  command = rm -rf build modulos/catalogo.json
+  description = limpiando
+
+build build/java.ok: compilar_java java/src/bio/CatalogoModelos.java
+
+build modulos/catalogo.json: generar_catalogo | build/java.ok
+
+build build/validado.ok: validar_scala scala/src/bio/ValidadorCatalogo.scala | modulos/catalogo.json
+
+build clean: limpiar
+
+default build/validado.ok

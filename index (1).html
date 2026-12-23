@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bio Edu 3D · Modelos 1.º BGU Ciencias</title>
+  <style>
+    body { margin: 0; font-family: system-ui, "Segoe UI", Roboto, sans-serif; background: #f4f7fb; color: #1d2433; }
+    header { padding: 14px 18px; background: #fff; border-bottom: 2px solid #d7dce5; font-weight: 800; }
+    .botones { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px; }
+    .botones button, #rotar { border: 2px solid #d7dce5; background: #fff; border-radius: 12px;
+      padding: 10px 14px; font: inherit; font-weight: 700; cursor: pointer; }
+    .botones button:hover { border-color: #1cb0f6; }
+    .panel { padding: 0 16px 16px; }
+    #lienzo { width: 100%; height: 420px; display: block; border-radius: 16px; touch-action: none; }
+    .tarjeta { background: #fff; border: 2px solid #d7dce5; border-radius: 16px; padding: 14px; margin-top: 10px; }
+    .tarjeta small, .curriculo { color: #6b7280; }
+  </style>
+</head>
+<body>
+  <header>🧬 Bio Edu 3D · 1.º BGU Ciencias</header>
+  <div class="botones" id="botones"></div>
+  <div class="panel">
+    <h2 id="modulo-titulo"></h2>
+    <small id="modulo-curriculo" class="curriculo"></small>
+    <canvas id="lienzo"></canvas>
+    <button id="rotar">Pausar giro</button>
+    <div class="tarjeta">
+      <strong id="parte-nombre"></strong>
+      <p id="parte-desc"></p>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="visor.js"></script>
+</body>
+</html>
