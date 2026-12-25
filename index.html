@@ -3,15 +3,111 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BioQuest 1.º BGU Ciencias</title>
+  <title>Bio Edu 3D para estuduantes de 1.º BGU Ciencias</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partes de un computador presentado de forma interactiva 3D</title>
+  <!-- Script oficial de Google Model Viewer -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #111827;
+      color: #f9fafb;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+    header {
+      padding: 1rem;
+      text-align: center;
+      background-color: #1f2937;
+      border-bottom: 1px solid #374151;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+    model-viewer {
+      width: 100%;
+      flex: 1;
+      background-color: #111827;
+      --poster-color: transparent;
+    }
+
+    /* Panel de información de la parte seleccionada */
+    .info-panel {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      max-width: 360px;
+      margin: 0 auto;
+      background: #1f2937;
+      color: #f9fafb;
+      padding: 12px 16px;
+      border: 1px solid #374151;
+      border-radius: 10px;
+      font-size: 14px;
+      z-index: 20;
+    }
+    .info-panel[hidden] {
+      display: none;
+    }
+
+    /* Botón para restablecer la vista */
+    .reset-button {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 20;
+      padding: 8px 12px;
+      border: 0;
+      border-radius: 8px;
+      background: #38bdf8;
+      color: #111827;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+  
 <body>
   <header class="barra">
-    <span class="marca">🧬 BioQuest</span>
+    <span class="marca">🧬 Bio Edu 3D</span>
     <span id="xp" class="xp"></span>
   </header>
   <main id="app"></main>
+  <script src="script.js"></script>
+</body>
+  
+<body>
+  <header>
+    <h1>Modelo 3D sobre: Las partes de un computador</h1>
+  </header>
+  <!-- Se pega la etiqueta de <model-viewer> prviamente exportada del editor -->
+
+
+
+
+  <!-- Información de la parte seleccionada (la llena script.js) -->
+  <div id="info-panel" class="info-panel" hidden></div>
+
+  <!-- Vuelve a la vista inicial del modelo -->
+  <button id="reset-view" class="reset-button" type="button">Restablecer vista</button>
+
+  <footer>
+    <p class="footer-credits">Recurso educativo interactivo 3D - Hardware y arquitectura básica del computador</p>
+  </footer>
+
   <script src="script.js"></script>
 </body>
 </html>
