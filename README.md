@@ -57,6 +57,7 @@ proyecto/
 ├── style.css                       Estilos compartidos
 ├── celula_animal.glb               Modelo 3D de la célula animal
 ├── ADN.glb                         Modelo 3D de la doble hélice del ADN
+├── mitocondrias.glb                Modelo 3D de las mitocondrias
 ├── poster.webp                       Imagen de carga de los modelos
 ├── poster-1.webp                     Imagen de carga de los modelos
 ├── poster-2.webp                     Imagen de carga de los modelos
