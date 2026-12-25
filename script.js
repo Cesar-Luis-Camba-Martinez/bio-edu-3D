@@ -359,3 +359,239 @@ if (viewer) {
     });
   });
 }
+
+
+
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+/* ---------- Navegación entre pestañas ---------- */
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b === btn));
+    document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === btn.dataset.tab));
+    if (btn.dataset.tab === "modelos") resizeViewer();
+  });
+});
+
+/* ---------- Teoría ---------- */
+const contenidoTeoria = [
+  { titulo: "Célula procariota", texto: "No tiene núcleo definido. Su material genético está disperso en el citoplasma, en una zona llamada nucleoide." },
+  { titulo: "Célula eucariota", texto: "Tiene núcleo rodeado por membrana y organelos especializados, como mitocondrias y retículo endoplasmático." },
+  { titulo: "Membrana plasmática", texto: "Es una bicapa de fosfolípidos que regula el paso de sustancias hacia dentro y hacia fuera de la célula." },
+  { titulo: "Mitocondrias", texto: "Producen la mayor parte de la energía de la célula en forma de ATP, mediante la respiración celular." },
+  { titulo: "Cloroplastos", texto: "Presentes en células vegetales. Realizan la fotosíntesis, convirtiendo la luz en energía química." },
+  { titulo: "ADN", texto: "Molécula de doble hélice que almacena la información hereditaria. Sus bases nitrogenadas son A, T, C y G." }
+];
+
+const cards = document.getElementById("cards");
+contenidoTeoria.forEach(item => {
+  const div = document.createElement("div");
+  div.className = "card";
+  div.innerHTML = `<h3>${item.titulo}</h3><p>${item.texto}</p>`;
+  cards.appendChild(div);
+});
+
+/* ---------- Visor 3D ---------- */
+const viewer = document.getElementById("viewer");
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(window.devicePixelRatio);
+viewer.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xffffff);
+const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+camera.position.set(0, 0, 9);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+
+scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+const luz = new THREE.DirectionalLight(0xffffff, 0.8);
+luz.position.set(5, 5, 5);
+scene.add(luz);
+
+let modeloActual = null;
+
+function resizeViewer() {
+  const w = viewer.clientWidth;
+  const h = viewer.clientHeight;
+  renderer.setSize(w, h);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+window.addEventListener("resize", resizeViewer);
+
+function material(color, opacidad = 1) {
+  return new THREE.MeshStandardMaterial({
+    color,
+    transparent: opacidad < 1,
+    opacity: opacidad,
+    roughness: 0.5
+  });
+}
+
+/* Etiquetas de referencia en el panel de información */
+const modelos = {
+  animal: {
+    info: "<h3>Célula animal</h3><ul><li><strong>Membrana plasmática</strong> (transparente)</li><li><strong>Núcleo</strong> (azul)</li><li><strong>Mitocondrias</strong> (naranja)</li><li><strong>Retículo endoplasmático</strong> (morado)</li></ul><p>Las células animales no tienen pared celular ni cloroplastos.</p>",
+    construir() {
+      const grupo = new THREE.Group();
+      grupo.add(new THREE.Mesh(new THREE.SphereGeometry(3, 40, 40), material(0x9ad0f0, 0.25)));
+      const nucleo = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 32), material(0x3b6fd8));
+      grupo.add(nucleo);
+      for (let i = 0; i < 6; i++) {
+        const mito = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 0.6, 8, 16), material(0xf08c2e));
+        const angulo = (i / 6) * Math.PI * 2;
+        mito.position.set(Math.cos(angulo) * 2.0, Math.sin(angulo) * 1.6, 0.8 * Math.sin(i));
+        mito.rotation.z = angulo;
+        grupo.add(mito);
+      }
+      for (let i = 0; i < 3; i++) {
+        const ret = new THREE.Mesh(new THREE.TorusGeometry(1.5 + i * 0.3, 0.07, 12, 48), material(0x8e5bc6));
+        ret.rotation.x = Math.PI / 2 + i * 0.5;
+        ret.rotation.y = i * 0.7;
+        grupo.add(ret);
+      }
+      return grupo;
+    }
+  },
+
+  vegetal: {
+    info: "<h3>Célula vegetal</h3><ul><li><strong>Pared celular</strong> (contorno sólido verde)</li><li><strong>Vacuola central</strong> (celeste)</li><li><strong>Cloroplastos</strong> (verde intenso)</li><li><strong>Núcleo</strong> (azul)</li></ul><p>La pared celular y los cloroplastos son las diferencias principales con la célula animal.</p>",
+    construir() {
+      const grupo = new THREE.Group();
+      const pared = new THREE.Mesh(new THREE.BoxGeometry(5.4, 4.4, 4.4), material(0x8fbf7a, 0.15));
+      grupo.add(pared);
+      const borde = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.BoxGeometry(5.4, 4.4, 4.4)),
+        new THREE.LineBasicMaterial({ color: 0x2e7d4f })
+      );
+      grupo.add(borde);
+      grupo.add(new THREE.Mesh(new THREE.SphereGeometry(1.4, 32, 32), material(0x6fc3e8)));
+      const nucleo = new THREE.Mesh(new THREE.SphereGeometry(0.6, 24, 24), material(0x3b6fd8));
+      nucleo.position.set(1.8, 1.2, 0.5);
+      grupo.add(nucleo);
+      for (let i = 0; i < 8; i++) {
+        const cloro = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 16), material(0x1f8a3a));
+        const angulo = (i / 8) * Math.PI * 2;
+        cloro.scale.set(1.5, 1, 1);
+        cloro.position.set(Math.cos(angulo) * 2.3, Math.sin(angulo) * 1.9, -0.5 + (i % 2));
+        grupo.add(cloro);
+      }
+      return grupo;
+    }
+  },
+
+  adn: {
+    info: "<h3>Molécula de ADN</h3><p>La doble hélice está formada por dos cadenas de nucleótidos. Las bases se unen en pares: <strong>A con T</strong> y <strong>C con G</strong>.</p>",
+    construir() {
+      const grupo = new THREE.Group();
+      const colores = { A: 0xe74c3c, T: 0x27ae60, C: 0x3498db, G: 0xf1c40f };
+      const pares = ["AT", "TA", "CG", "GC", "AT", "CG", "TA", "GC", "AT", "CG", "GC", "TA"];
+      const paso = 0.5;
+      pares.forEach((par, i) => {
+        const y = (i - pares.length / 2) * paso;
+        const angulo = i * 0.6;
+        const x1 = Math.cos(angulo) * 1.2, z1 = Math.sin(angulo) * 1.2;
+        const x2 = -x1, z2 = -z1;
+        const esfera = (c, x, z) => {
+          const m = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 16), material(c));
+          m.position.set(x, y, z);
+          return m;
+        };
+        grupo.add(esfera(0x9e9e9e, x1, z1), esfera(0x9e9e9e, x2, z2));
+        const barra = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.4, 8), material(colores[par[0]]));
+        barra.rotation.z = Math.PI / 2;
+        barra.rotation.y = -angulo;
+        barra.position.set(0, y, 0);
+        grupo.add(barra);
+      });
+      return grupo;
+    }
+  }
+};
+
+function mostrarModelo(clave) {
+  if (modeloActual) {
+    scene.remove(modeloActual);
+    modeloActual.traverse(o => {
+      if (o.geometry) o.geometry.dispose();
+      if (o.material) o.material.dispose();
+    });
+  }
+  modeloActual = modelos[clave].construir();
+  scene.add(modeloActual);
+  document.getElementById("model-info").innerHTML = modelos[clave].info;
+  document.querySelectorAll("[data-model]").forEach(b => b.classList.toggle("active", b.dataset.model === clave));
+}
+
+document.querySelectorAll("[data-model]").forEach(btn => {
+  btn.addEventListener("click", () => mostrarModelo(btn.dataset.model));
+});
+
+function animar() {
+  requestAnimationFrame(animar);
+  if (modeloActual) modeloActual.rotation.y += 0.002;
+  controls.update();
+  renderer.render(scene, camera);
+}
+
+resizeViewer();
+mostrarModelo("animal");
+animar();
+
+/* ---------- Práctica (cuestionario) ---------- */
+const preguntas = [
+  {
+    texto: "¿Qué organelo produce la mayor parte de la energía en la célula?",
+    opciones: ["Núcleo", "Mitocondria", "Ribosoma", "Vacuola"],
+    correcta: 1
+  },
+  {
+    texto: "¿Qué estructura diferencia a la célula vegetal de la animal?",
+    opciones: ["Membrana plasmática", "Núcleo", "Pared celular", "Citoplasma"],
+    correcta: 2
+  },
+  {
+    texto: "En la molécula de ADN, ¿con qué base se une la adenina?",
+    opciones: ["Citosina", "Guanina", "Timina", "Adenina"],
+    correcta: 2
+  },
+  {
+    texto: "¿Qué tipo de célula no tiene núcleo definido?",
+    opciones: ["Eucariota", "Procariota", "Animal", "Vegetal"],
+    correcta: 1
+  }
+];
+
+const quiz = document.getElementById("quiz");
+const score = document.getElementById("score");
+let aciertos = 0;
+
+preguntas.forEach((p, idx) => {
+  const bloque = document.createElement("div");
+  bloque.className = "question";
+  bloque.innerHTML = `<p><strong>${idx + 1}. ${p.texto}</strong></p><div class="options"></div><div class="feedback"></div>`;
+  const opciones = bloque.querySelector(".options");
+  const feedback = bloque.querySelector(".feedback");
+  p.opciones.forEach((op, i) => {
+    const b = document.createElement("button");
+    b.textContent = op;
+    b.addEventListener("click", () => {
+      if (bloque.dataset.respondida) return;
+      bloque.dataset.respondida = "1";
+      if (i === p.correcta) {
+        aciertos++;
+        feedback.textContent = "Correcto";
+        feedback.style.color = "var(--verde)";
+      } else {
+        feedback.textContent = `Incorrecto. La respuesta es: ${p.opciones[p.correcta]}`;
+        feedback.style.color = "#c0392b";
+      }
+      score.textContent = `Aciertos: ${aciertos} de ${preguntas.length}`;
+    });
+    opciones.appendChild(b);
+  });
+  quiz.appendChild(bloque);
+});
