@@ -150,6 +150,94 @@ const CAPITULOS = [
         ]
       }
     ]
+  },
+
+  {
+    id: "reproduccion-celular", titulo: "Reproducción celular", icono: "🔁", color: "#f97316",
+    lecciones: [
+      {
+        id: "mitosis", titulo: "Mitosis",
+        dialogo: [
+          ["Ana", "En la mitosis, una célula se divide para formar dos células hijas idénticas."],
+          ["Diego", "¿Las dos células tienen la misma cantidad de cromosomas que la original?"],
+          ["Ana", "Sí. La mitosis conserva el número de cromosomas, por eso sirve para crecer y reparar tejidos."]
+        ],
+        preguntas: [
+          { p: "¿Cuántas células hijas produce una mitosis?", o: ["Una", "Dos", "Cuatro"], r: 1, exp: "La mitosis divide una célula en dos células hijas genéticamente idénticas." },
+          { p: "¿Para qué sirve principalmente la mitosis en un organismo pluricelular?", o: ["Para producir gametos", "Para crecer y reparar tejidos", "Para cambiar de especie"], r: 1, exp: "La mitosis reemplaza células dañadas y permite el crecimiento del organismo." }
+        ]
+      },
+      {
+        id: "meiosis", titulo: "Meiosis",
+        dialogo: [
+          ["Ana", "La meiosis produce células sexuales, llamadas gametos, con la mitad de cromosomas."],
+          ["Diego", "¿Y por qué es importante que tengan la mitad?"],
+          ["Ana", "Porque al unirse dos gametos se restablece el número completo. Además, la recombinación genera variedad."]
+        ],
+        preguntas: [
+          { p: "¿Qué proceso produce gametos con la mitad de cromosomas?", o: ["Mitosis", "Meiosis", "Fagocitosis"], r: 1, exp: "La meiosis reduce a la mitad el número de cromosomas en las células sexuales." },
+          { p: "¿Qué fenómeno de la meiosis aumenta la variabilidad genética?", o: ["La recombinación o entrecruzamiento", "La digestión celular", "La respiración anaerobia"], r: 0, exp: "Durante la profase I, los cromosomas homólogos intercambian segmentos de ADN." }
+        ]
+      }
+    ]
+  },
+  {
+    id: "ecosistemas", titulo: "Ecosistemas", icono: "🌳", color: "#14b8a6",
+    lecciones: [
+      {
+        id: "flujo-energia", titulo: "Flujo de energía",
+        dialogo: [
+          ["Ana", "En un ecosistema, la energía entra por el Sol y pasa de un nivel trófico a otro."],
+          ["Diego", "¿La energía se recicla como la materia?"],
+          ["Ana", "No. Se transforma y se pierde en gran parte como calor. Por eso la energía fluye y no circula."]
+        ],
+        preguntas: [
+          { p: "¿Qué ocurre con la energía en cada nivel trófico?", o: ["Se recicla completamente", "Una parte se pierde como calor", "Aumenta en cada nivel"], r: 1, exp: "En cada transferencia se disipa energía, sobre todo en forma de calor." },
+          { p: "¿Qué grupo fija la energía solar en forma de materia orgánica?", o: ["Consumidores primarios", "Productores", "Descomponedores"], r: 1, exp: "Las plantas y otros autótrofos transforman la luz en energía química mediante la fotosíntesis." }
+        ]
+      },
+      {
+        id: "ciclo-carbono", titulo: "Ciclo del carbono",
+        dialogo: [
+          ["Ana", "El carbono de nuestro cuerpo proviene del dióxido de carbono del aire."],
+          ["Diego", "¿Y cómo vuelve el carbono al aire?"],
+          ["Ana", "Principalmente por la respiración celular, la descomposición y la quema de combustibles."]
+        ],
+        preguntas: [
+          { p: "¿En qué forma entra el carbono a los seres vivos desde el aire?", o: ["Como CO2 captado por las plantas", "Como oxígeno libre", "Como nitrógeno"], r: 0, exp: "Las plantas incorporan el CO2 atmosférico durante la fotosíntesis." },
+          { p: "¿Qué proceso devuelve CO2 a la atmósfera?", o: ["Fotosíntesis", "Respiración celular", "Fijación de nitrógeno"], r: 1, exp: "Al respirar, los organismos liberan dióxido de carbono como desecho." }
+        ]
+      }
+    ]
+  },
+  {
+    id: "clasificacion", titulo: "Clasificación de los seres vivos", icono: "🧫", color: "#6366f1",
+    lecciones: [
+      {
+        id: "dominios", titulo: "Dominios y reinos",
+        dialogo: [
+          ["Ana", "Los seres vivos se agrupan en dominios, que son la categoría más amplia de la clasificación."],
+          ["Diego", "¿Y cuántos dominios hay?"],
+          ["Ana", "Tres: Bacteria, Archaea y Eukarya. Eukarya agrupa a los organismos con células que tienen núcleo."]
+        ],
+        preguntas: [
+          { p: "¿Cuántos dominios reconoce el sistema de clasificación actual?", o: ["Dos", "Tres", "Cinco"], r: 1, exp: "Los tres dominios son Bacteria, Archaea y Eukarya." },
+          { p: "¿A qué dominio pertenecen las células con núcleo delimitado por membrana?", o: ["Bacteria", "Archaea", "Eukarya"], r: 2, exp: "Eukarya incluye animales, plantas, hongos y protistas." }
+        ]
+      },
+      {
+        id: "taxonomia", titulo: "Taxonomía",
+        dialogo: [
+          ["Ana", "La taxonomía ordena los seres vivos en categorías: reino, filo, clase, orden, familia, género y especie."],
+          ["Diego", "¿Cuál es la categoría más específica?"],
+          ["Ana", "La especie. Y su nombre científico se forma con el género seguido del epíteto específico."]
+        ],
+        preguntas: [
+          { p: "¿Cuál es la categoría taxonómica más específica?", o: ["Género", "Especie", "Familia"], r: 1, exp: "La especie es el nivel más fino de la clasificación." },
+          { p: "¿Cómo se llama el sistema que da a cada especie un nombre de dos partes en latín?", o: ["Nomenclatura binomial", "Notación decimal", "Sistema ternario"], r: 0, exp: "Carl Linneo propuso la nomenclatura binomial, con género y especie." }
+        ]
+      }
+    ]
   }
 ];
 
