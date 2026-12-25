@@ -3,15 +3,14 @@ flowchart TD
     B --> C{¿Lección desbloqueada?}
     C -- No --> B
     C -- Sí --> D[Discusión tipo chat]
-    D --> E[Quiz de preguntas]
-    E --> F{¿Quedan vidas?}
-    F -- No --> G[Ver resultado]
-    F -- Sí --> H[Retroalimentación inmediata]
-    H --> E
-    G --> I{¿Aciertos 60 por ciento o más?}
-    I -- Sí --> J[+XP y lección completada]
-    I -- No --> K[Reintentar sin bono]
-    J --> L{¿Capítulo completo?}
-    K --> D
-    L -- No --> B
-    L -- Sí --> M[Insignia de capítulo]
+    D --> E[Pregunta del quiz]
+    E --> F[Respuesta y retroalimentación inmediata]
+    F --> G{¿Quedan vidas y preguntas?}
+    G -- Sí --> E
+    G -- No --> H{¿Aciertos 60 por ciento o más?}
+    H -- Sí --> I[+XP y lección completada si es la primera vez]
+    H -- No --> J[Reintentar sin bono de completar]
+    J --> E
+    I --> K{¿Capítulo completo?}
+    K -- No --> B
+    K -- Sí --> L[Insignia de capítulo pendiente de implementar]
