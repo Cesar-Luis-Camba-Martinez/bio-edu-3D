@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bio Edu 3D: módulos de estructuras biológicas</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <span class="marca">🧬 Bio Edu 3D</span>
+    <a href="index.html" class="volver">← Inicio</a>
+  </header>
+
+  <main>
+    <h2 id="modulo-titulo" class="titulo"></h2>
+    <p id="modulo-curriculo"></p>
+    <div id="botones" class="grid"></div>
+    <canvas id="lienzo" style="width:100%;height:60vh;display:block;border-radius:16px;margin-top:12px"></canvas>
+    <button id="rotar" class="principal">Pausar giro</button>
+    <h3 id="parte-nombre"></h3>
+    <p id="parte-desc"></p>
+  </main>
+
+  <script src="visor.js"></script>
+</body>
+</html>
