@@ -75,11 +75,11 @@ El archivo `recorrido.mermaid` describe el flujo: elegir capítulo, desbloquear 
 
 ## Limitaciones conocidas
 
-- El contenido de los quiz y diálogos es de muestra y debe revisarse con el currículo vigente antes de usarse en clase.
-- La insignia de capítulo aparece en el diagrama, pero aún no está implementada.
+- El contenido de los quiz y diálogos es de uso educativo y no está permitida su venta. Cada contenido vertido aquí es revisado con el currículo vigente antes de usarse en clase.
+- La insignia de capítulo aparece en el diagrama, pero, aún no está implementada.
 - El progreso se guarda solo en el navegador donde se juega; no se sincroniza entre dispositivos.
 
 ## Créditos
 
-Modelos 3D de la célula y el ADN de: elaboración propia.
+Modelos 3D de la célula, el ADN y la mitocondria de: elaboración propia.
 Autor: César Luis Camba Martínez.
