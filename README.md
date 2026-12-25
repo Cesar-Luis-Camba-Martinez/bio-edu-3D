@@ -78,5 +78,5 @@ El archivo `recorrido.mermaid` describe el flujo: elegir capítulo, desbloquear 
 
 ## Créditos
 
-Modelos 3D de la célula y el ADN: elaboración propia.
+Modelos 3D de la célula y el ADN de: elaboración propia.
 Autor: César Luis Camba Martínez.
