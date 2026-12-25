@@ -1,4 +1,4 @@
-// Contenido original de muestra. Revisado y adaptado al currículo vigente de 1.º BGU Ciencias.
+// Contenido original revisado y adaptado al currículo vigente de 1.º BGU Ciencias.
 const CAPITULOS = [
   {
     id: "celulas", titulo: "Energía en las células", icono: "⚡", color: "#ffc800",
