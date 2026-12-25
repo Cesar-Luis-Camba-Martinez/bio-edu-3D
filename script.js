@@ -103,6 +103,53 @@ const CAPITULOS = [
         ]
       }
     ]
+  },
+  
+  {
+    id: "nutricion", titulo: "Nutrición y energía", icono: "🌿", color: "#2ecc71",
+    lecciones: [
+      {
+        id: "fotosintesis", titulo: "Fotosíntesis",
+        dialogo: [
+          ["Ana", "Las plantas fabrican su propio alimento mediante la fotosíntesis."],
+          ["Diego", "¿Qué necesitan para hacerlo?"],
+          ["Ana", "Luz, agua y dióxido de carbono. Liberan oxígeno como desecho."]
+        ],
+        preguntas: [
+          { p: "¿Qué gas libera la planta durante la fotosíntesis?", o: ["Dióxido de carbono", "Oxígeno", "Nitrógeno"], r: 1, exp: "El oxígeno se libera al romperse moléculas de agua." },
+          { p: "¿En qué organelo ocurre la fotosíntesis?", o: ["Mitocondria", "Cloroplasto", "Lisosoma"], r: 1, exp: "Los cloroplastos contienen clorofila, que capta la luz." }
+        ]
+      },
+      {
+        id: "cloroplastos", titulo: "Cloroplastos",
+        dialogo: [
+          ["Ana", "Dentro del cloroplasto hay sacos aplanados llamados tilacoides."],
+          ["Diego", "¿Y ahí es donde se capta la luz?"],
+          ["Ana", "Exacto. La fase clara ocurre en los tilacoides y la fase oscura en el estroma."]
+        ],
+        preguntas: [
+          { p: "¿Dónde se capta la luz dentro del cloroplasto?", o: ["En el estroma", "En los tilacoides", "En la membrana externa"], r: 1, exp: "Los tilacoides contienen los pigmentos fotosintéticos." },
+          { p: "¿Dónde ocurre la fase oscura de la fotosíntesis?", o: ["En el estroma", "En el núcleo", "En los ribosomas"], r: 0, exp: "En el estroma se fija el carbono para formar azúcares." }
+        ]
+      }
+    ]
+  },
+  {
+    id: "sistema-nervioso", titulo: "Sistema nervioso", icono: "🧠", color: "#e879f9",
+    lecciones: [
+      {
+        id: "neurona", titulo: "La neurona",
+        dialogo: [
+          ["Ana", "La neurona es la célula que transmite los impulsos nerviosos."],
+          ["Diego", "¿Por dónde entra y sale la información?"],
+          ["Ana", "Las dendritas reciben señales y el axón las conduce hacia otras células."]
+        ],
+        preguntas: [
+          { p: "¿Qué estructura de la neurona recibe las señales?", o: ["El axón", "Las dendritas", "La terminal axónica"], r: 1, exp: "Las dendritas captan impulsos provenientes de otras neuronas." },
+          { p: "¿Qué función cumple la vaina de mielina?", o: ["Acelerar la transmisión del impulso", "Producir ATP", "Almacenar ADN"], r: 0, exp: "La mielina aísla el axón y permite un impulso más rápido." }
+        ]
+      }
+    ]
   }
 ];
 
@@ -264,49 +311,51 @@ function terminar() {
 
 inicio();
 
-// Se espera a que el componente model-viewer esté definido antes de consultarlo
-customElements.whenDefined('model-viewer').then(() => {
-  const viewer = document.querySelector('model-viewer');
-  const progressBar = viewer.querySelector('.progress-bar');
-  const updateBar = viewer.querySelector('.update-bar');
-  const info = document.getElementById('info-panel');
-  const resetBtn = document.getElementById('reset-view');
+// Visor de la célula animal: solo se activa si la página contiene <model-viewer>
+const viewer = document.querySelector('model-viewer');
+if (viewer) {
+  customElements.whenDefined('model-viewer').then(() => {
+    const progressBar = viewer.querySelector('.progress-bar');
+    const updateBar = viewer.querySelector('.update-bar');
+    const info = document.getElementById('info-panel');
+    const resetBtn = document.getElementById('reset-view');
 
-  // Barra de progreso de carga
-  viewer.addEventListener('progress', (event) => {
-    const progress = event.detail.totalProgress;
-    updateBar.style.width = `${Math.round(progress * 100)}%`;
-    progressBar.classList.toggle('hide', progress >= 1);
-  });
+    // Barra de progreso de carga
+    viewer.addEventListener('progress', (event) => {
+      const progress = event.detail.totalProgress;
+      if (updateBar) updateBar.style.width = `${Math.round(progress * 100)}%`;
+      if (progressBar) progressBar.classList.toggle('hide', progress >= 1);
+    });
 
-  // Mensaje si el modelo no se puede cargar
-  viewer.addEventListener('error', () => {
-    progressBar.classList.add('hide');
-    info.textContent = 'No se pudo cargar el modelo 3D. Revisa que celula_animal.glb esté en la misma carpeta y que la página se abra desde un servidor local.';
-    info.hidden = false;
-  });
-
-  // Al tocar un punto: enfocar la parte y mostrar su nombre y descripción
-  document.querySelectorAll('.Hotspot').forEach((hotspot) => {
-    hotspot.addEventListener('click', () => {
-      viewer.cameraTarget = hotspot.dataset.position;
-
-      const title = document.createElement('strong');
-      title.textContent = hotspot.querySelector('.HotspotAnnotation').textContent;
-
-      const description = document.createElement('p');
-      description.textContent = hotspot.dataset.description;
-      description.style.margin = '6px 0 0';
-
-      info.replaceChildren(title, description);
+    // Mensaje si el modelo no se puede cargar
+    viewer.addEventListener('error', () => {
+      if (progressBar) progressBar.classList.add('hide');
+      info.textContent = 'No se pudo cargar el modelo 3D. Revisa que celula_animal.glb esté en la misma carpeta y que la página se abra desde un servidor local.';
       info.hidden = false;
     });
-  });
 
-  // Restablecer la vista inicial y ocultar el panel
-  resetBtn.addEventListener('click', () => {
-    viewer.cameraTarget = 'auto auto auto';
-    viewer.cameraOrbit = 'auto auto auto';
-    info.hidden = true;
+    // Al tocar un punto: enfocar la parte y mostrar su nombre y descripción
+    document.querySelectorAll('.Hotspot').forEach((hotspot) => {
+      hotspot.addEventListener('click', () => {
+        viewer.cameraTarget = hotspot.dataset.position;
+
+        const title = document.createElement('strong');
+        title.textContent = hotspot.querySelector('.HotspotAnnotation').textContent;
+
+        const description = document.createElement('p');
+        description.textContent = hotspot.dataset.description;
+        description.style.margin = '6px 0 0';
+
+        info.replaceChildren(title, description);
+        info.hidden = false;
+      });
+    });
+
+    // Restablecer la vista inicial y ocultar el panel
+    resetBtn.addEventListener('click', () => {
+      viewer.cameraTarget = 'auto auto auto';
+      viewer.cameraOrbit = 'auto auto auto';
+      info.hidden = true;
+    });
   });
-});
+}
