@@ -2,42 +2,28 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bio Edu 3D para estuduantes de 1.º BGU Ciencias</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-
-<head>
-  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Partes de un computador presentado de forma interactiva 3D</title>
+  <title>Bio Edu 3D para estudiantes de 1.º BGU Ciencias</title>
   <!-- Script oficial de Google Model Viewer -->
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
   <link rel="stylesheet" href="style.css">
   <style>
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background-color: #111827;
+    .visor {
+      position: relative;
+      background: #111827;
       color: #f9fafb;
-      display: flex;
-      flex-direction: column;
-      height: 100vh;
     }
-    header {
-      padding: 1rem;
-      text-align: center;
-      background-color: #1f2937;
-      border-bottom: 1px solid #374151;
-    }
-    header h1 {
+    .visor h2 {
       margin: 0;
-      font-size: 1.25rem;
+      padding: 12px 16px;
+      font-size: 1.1rem;
+      text-align: center;
+      background: #1f2937;
+      border-bottom: 1px solid #374151;
     }
     model-viewer {
       width: 100%;
-      flex: 1;
+      height: 60vh;
       background-color: #111827;
       --poster-color: transparent;
     }
@@ -58,13 +44,11 @@
       font-size: 14px;
       z-index: 20;
     }
-    .info-panel[hidden] {
-      display: none;
-    }
+    .info-panel[hidden] { display: none; }
 
     /* Botón para restablecer la vista */
     .reset-button {
-      position: fixed;
+      position: absolute;
       top: 12px;
       right: 12px;
       z-index: 20;
@@ -79,70 +63,61 @@
   </style>
 </head>
 
-  
 <body>
   <header class="barra">
     <span class="marca">🧬 Bio Edu 3D</span>
     <span id="xp" class="xp"></span>
   </header>
-  <main id="app"></main>
-  <script src="script.js"></script>
-</body>
 
+  <section class="visor">
+    <h2>Modelo 3D: partes de la célula animal</h2>
 
-<body>
-  <header>
-    <h1>Modelo 3D sobre: Las partes de la célula animal</h1>
-  </header>
-  <!-- Esto va en una sección antes de la aparición de nuevas preguntas -->
-
-  
-  <!-- Se pega la etiqueta de <model-viewer> prviamente exportada del editor -->
-  <model-viewer src="celula_animal.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls tone-mapping="neutral" poster="poster.webp" shadow-intensity="1">
-    <button class="Hotspot" slot="hotspot-1" data-position="0.09524350999385289m 25.537459693699407m 5.254281502111153m" data-normal="0.04749751799875829m 0.10030040461661426m 0.9938228285855086m" data-visibility-attribute="visible" data-description="Centro de control que contiene el ADN y dirige las actividades celulares.">
+    <model-viewer src="celula_animal.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls tone-mapping="neutral" poster="poster.webp" shadow-intensity="1">
+      <button class="Hotspot" slot="hotspot-1" data-position="0.09524350999385289m 25.537459693699407m 5.254281502111153m" data-normal="0.04749751799875829m 0.10030040461661426m 0.9938228285855086m" data-visibility-attribute="visible" data-description="Centro de control que contiene el ADN y dirige las actividades celulares.">
         <div class="HotspotAnnotation">1. Núcleo.</div>
-    </button>
-    <button class="Hotspot" slot="hotspot-2" data-position="10.70999025429867m 18.994357029760636m 7.489262226707097m" data-normal="-4.509160085012762e-8m 0.957482837692576m 0.2884902347119749m" data-visibility-attribute="visible" data-description="Líquido gelatinoso que llena el interior de la célula y donde se encuentran suspendidos los orgánulos.">
+      </button>
+      <button class="Hotspot" slot="hotspot-2" data-position="10.70999025429867m 18.994357029760636m 7.489262226707097m" data-normal="-4.509160085012762e-8m 0.957482837692576m 0.2884902347119749m" data-visibility-attribute="visible" data-description="Líquido gelatinoso que llena el interior de la célula y donde se encuentran suspendidos los orgánulos.">
         <div class="HotspotAnnotation">2. Citoplasma.</div>
-    </button>
-    <button class="Hotspot" slot="hotspot-3" data-position="5.122740941754432m 19.409018235678936m 15.389500707651173m" data-normal="0.005822472705049652m 0.9492919731732631m 0.31434192924331916m" data-visibility-attribute="visible" data-description="Orgánulos encargados de la síntesis de proteínas (se encuentran adheridos al retículo endoplasmático rugoso y libres en el citoplasma).">
+      </button>
+      <button class="Hotspot" slot="hotspot-3" data-position="5.122740941754432m 19.409018235678936m 15.389500707651173m" data-normal="0.005822472705049652m 0.9492919731732631m 0.31434192924331916m" data-visibility-attribute="visible" data-description="Orgánulos encargados de la síntesis de proteínas (se encuentran adheridos al retículo endoplasmático rugoso y libres en el citoplasma).">
         <div class="HotspotAnnotation">3. Ribosomas.</div>
-    </button>
-    <button class="Hotspot" slot="hotspot-4" data-position="1.1006723460129946m 18.77721136989208m 14.286543858401316m" data-normal="-0.10568196102318675m -0.28516095270250996m 0.9526355830894049m" data-visibility-attribute="visible" data-description="Clasifica, modifica y empaqueta proteínas y lípidos para su envío.">
+      </button>
+      <button class="Hotspot" slot="hotspot-4" data-position="1.1006723460129946m 18.77721136989208m 14.286543858401316m" data-normal="-0.10568196102318675m -0.28516095270250996m 0.9526355830894049m" data-visibility-attribute="visible" data-description="Clasifica, modifica y empaqueta proteínas y lípidos para su envío.">
         <div class="HotspotAnnotation">4. Aparato de Golgi.</div>
-    </button>
-    <button class="Hotspot" slot="hotspot-5" data-position="-7.15804152061369m 19.03362084562674m 14.224937729181292m" data-normal="0.18234740814332834m -0.25619362154483094m 0.949270378250135m" data-visibility-attribute="visible" data-description="Central energética de la célula que produce energía (ATP) mediante la respiración celular.">
+      </button>
+      <button class="Hotspot" slot="hotspot-5" data-position="-7.15804152061369m 19.03362084562674m 14.224937729181292m" data-normal="0.18234740814332834m -0.25619362154483094m 0.949270378250135m" data-visibility-attribute="visible" data-description="Central energética de la célula que produce energía (ATP) mediante la respiración celular.">
         <div class="HotspotAnnotation">5. Mitocondria.</div>
-    </button>
-    <button class="Hotspot" slot="hotspot-6" data-position="-5.1575763488834925m 20.742623348957224m 6.8755052147920175m" data-normal="-0.8186509394413255m -0.0512929628148918m 0.5719962161741157m" data-visibility-attribute="visible" data-description="Red de membranas que sintetiza y transporta proteínas y lípidos.">
+      </button>
+      <button class="Hotspot" slot="hotspot-6" data-position="-5.1575763488834925m 20.742623348957224m 6.8755052147920175m" data-normal="-0.8186509394413255m -0.0512929628148918m 0.5719962161741157m" data-visibility-attribute="visible" data-description="Red de membranas que sintetiza y transporta proteínas y lípidos.">
         <div class="HotspotAnnotation">6. Retículo endoplasmático.</div>
-    </button>
-    <button class="Hotspot" slot="hotspot-7" data-position="-12.190230376886369m 21.114341921218823m 8.89616997824439m" data-normal="-4.509159668647851e-8m 0.9574828376925765m 0.2884902347119729m" data-visibility-attribute="visible" data-description="Barrera externa que protege la célula y regula la entrada y salida de sustancias.">
+      </button>
+      <button class="Hotspot" slot="hotspot-7" data-position="-12.190230376886369m 21.114341921218823m 8.89616997824439m" data-normal="-4.509159668647851e-8m 0.9574828376925765m 0.2884902347119729m" data-visibility-attribute="visible" data-description="Barrera externa que protege la célula y regula la entrada y salida de sustancias.">
         <div class="HotspotAnnotation">7. Membrana plasmática.</div>
-    </button>
-    <button class="Hotspot" slot="hotspot-11" data-position="-9.838491366354067m 22.929178807727368m 0.8866592850439468m" data-normal="0.767792592760047m 0.5726560708113237m 0.28733179264700437m" data-visibility-attribute="visible" description="Vesículas encargadas de la digestión celular y reciclaje de desechos.">
+      </button>
+      <button class="Hotspot" slot="hotspot-8" data-position="-9.838491366354067m 22.929178807727368m 0.8866592850439468m" data-normal="0.767792592760047m 0.5726560708113237m 0.28733179264700437m" data-visibility-attribute="visible" data-description="Vesículas encargadas de la digestión celular y reciclaje de desechos.">
         <div class="HotspotAnnotation">8. Lisosomas.</div>
-    </button>
-    
-    <div class="progress-bar hide" slot="progress-bar">
+      </button>
+
+      <div class="progress-bar hide" slot="progress-bar">
         <div class="update-bar"></div>
-    </div>
-    
-    <button slot="ar-button" id="ar-button">
-        View in your space
-    </button>
-    
-</model-viewer>
+      </div>
 
+      <button slot="ar-button" id="ar-button">
+        Ver en tu espacio
+      </button>
+    </model-viewer>
 
-  <!-- Información de la parte seleccionada (la llena script.js) -->
-  <div id="info-panel" class="info-panel" hidden></div>
+    <!-- Información de la parte seleccionada (la llena script.js) -->
+    <div id="info-panel" class="info-panel" hidden></div>
 
-  <!-- Vuelve a la vista inicial del modelo -->
-  <button id="reset-view" class="reset-button" type="button">Restablecer vista</button>
+    <!-- Vuelve a la vista inicial del modelo -->
+    <button id="reset-view" class="reset-button" type="button">Restablecer vista</button>
+  </section>
+
+  <main id="app"></main>
 
   <footer>
-    <p class="footer-credits">Recurso educativo interactivo 3D - Partes y estrucutura de las células.</p>
+    <p class="footer-credits">Recurso educativo interactivo 3D: partes y estructura de las células.</p>
   </footer>
 
   <script src="script.js"></script>
