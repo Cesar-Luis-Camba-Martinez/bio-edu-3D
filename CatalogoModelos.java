@@ -6,7 +6,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
 
-/** Genera modulos/catalogo.json con el contenido de los cuatro módulos 3D. Requiere Java 17 o superior. */
+/** Genera modulos/catalogo.json con el contenido de los cuatro módulos en 3D. Requiere Java 17 o superior. */
 public class CatalogoModelos {
 
     record Parte(String id, String nombre, String descripcion) {}
