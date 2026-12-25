@@ -28,7 +28,31 @@
       --poster-color: transparent;
     }
 
-    /* Panel de información de la parte seleccionada */
+    /* Pestañas para cambiar de modelo */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #1f2937;
+      border-bottom: 1px solid #374151;
+    }
+    .tab {
+      flex: 1;
+      padding: 8px;
+      border: 0;
+      border-radius: 8px;
+      background: #374151;
+      color: #f9fafb;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab[aria-selected="true"] {
+      background: #38bdf8;
+      color: #111827;
+    }
+
+    /* Panel de información de la parte seleccionada (célula) */
     .info-panel {
       position: fixed;
       bottom: 16px;
@@ -46,6 +70,24 @@
     }
     .info-panel[hidden] { display: none; }
 
+    /* Panel de información del modelo de ADN */
+    .info-adn {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      max-width: 360px;
+      margin: 0 auto;
+      background: #1f2937;
+      color: #f9fafb;
+      padding: 12px 16px;
+      border: 1px solid #374151;
+      border-radius: 10px;
+      font-size: 14px;
+      z-index: 20;
+    }
+    .info-adn[hidden] { display: none; }
+
     /* Botón para restablecer la vista */
     .reset-button {
       position: absolute;
@@ -60,6 +102,61 @@
       font-weight: 700;
       cursor: pointer;
     }
+
+    /* Puntos y etiquetas del modelo de ADN (independientes de los de la célula) */
+    .punto-adn {
+      background: #ffffff;
+      border-radius: 32px;
+      border: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      box-sizing: border-box;
+      cursor: pointer;
+      height: 18px;
+      width: 18px;
+      padding: 6px;
+      position: relative;
+    }
+    .anotacion-adn {
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      color: #111827;
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      left: calc(100% + 8px);
+      padding: 4px 8px;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      white-space: nowrap;
+    }
+    @media (max-width: 600px) {
+      .punto-adn { height: 12px; width: 12px; padding: 3px; }
+      .anotacion-adn { font-size: 8px; padding: 2px 5px; left: calc(100% + 4px); }
+    }
+
+    /* Barra de progreso de carga */
+    .progress-bar {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: min(320px, 80vw);
+      height: 8px;
+      background-color: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+      z-index: 10;
+    }
+    .progress-bar.hide { display: none; }
+    .update-bar {
+      width: 0%;
+      height: 100%;
+      background-color: #38bdf8;
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
   </style>
 </head>
 
@@ -69,7 +166,13 @@
     <span id="xp" class="xp"></span>
   </header>
 
-  <section class="visor">
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-vista="celula">Célula animal</button>
+    <button class="tab" role="tab" aria-selected="false" data-vista="adn">Doble hélice del ADN</button>
+  </nav>
+
+  <!-- Vista 1: célula animal (la controla script.js) -->
+  <section class="visor" id="vista-celula">
     <h2>Modelo 3D: partes de la célula animal</h2>
 
     <model-viewer src="celula_animal.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls tone-mapping="neutral" poster="poster.webp" shadow-intensity="1">
@@ -114,6 +217,34 @@
     <button id="reset-view" class="reset-button" type="button">Restablecer vista</button>
   </section>
 
+  <!-- Vista 2: doble hélice del ADN (la controla el script de esta página) -->
+  <section class="visor" id="vista-adn" hidden>
+    <h2>Modelo 3D: la doble hélice del ADN</h2>
+
+    <model-viewer id="viewer-adn" src="ADN.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls tone-mapping="neutral" poster="poster.webp" shadow-intensity="1">
+      <button class="punto-adn" slot="hotspot-1" data-position="-0.024272485895907595m 0.4800378045429361m 0.27013402134996645m" data-normal="-0.7863165052903663m -0.04781357683825207m 0.6159709533556578m" data-visibility-attribute="visible" data-description="Cadena externa formada por azúcares (desoxirribosa) y grupos fosfato que sostienen la molécula.">
+        <div class="anotacion-adn">1. Esqueleto de azúcar-fosfato</div>
+      </button>
+      <button class="punto-adn" slot="hotspot-2" data-position="0.09887808600421391m 0.1627614505376459m 0.23631187649451513m" data-normal="-0.4816248249032884m 0.16332263853803392m 0.861024531461126m" data-visibility-attribute="visible" data-description="Adenina, timina, guanina y citosina. Se unen en pares mediante puentes de hidrógeno.">
+        <div class="anotacion-adn">2. Bases nitrogenadas</div>
+      </button>
+      <button class="punto-adn" slot="hotspot-3" data-position="0.02798316846156214m -0.13512248874797872m 0.30528428670814073m" data-normal="-0.1778347894776486m -0.04408534251374502m 0.9830723626604942m" data-visibility-attribute="visible" data-description="Dos cadenas enrolladas en sentido opuesto que forman la estructura del ADN.">
+        <div class="anotacion-adn">3. Doble hélice</div>
+      </button>
+
+      <div class="progress-bar hide" slot="progress-bar">
+        <div class="update-bar"></div>
+      </div>
+
+      <button slot="ar-button" id="ar-button-adn">
+        Ver en tu espacio
+      </button>
+    </model-viewer>
+
+    <div id="info-adn" class="info-adn" hidden></div>
+    <button id="reset-adn" class="reset-button" type="button">Restablecer vista</button>
+  </section>
+
   <main id="app"></main>
 
   <footer>
@@ -121,102 +252,41 @@
   </footer>
 
   <script src="script.js"></script>
-</body>
+  <script>
+    // Cambio de pestañas
+    const vistas = { celula: document.getElementById('vista-celula'), adn: document.getElementById('vista-adn') };
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const destino = tab.dataset.vista;
+        document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+        vistas.celula.hidden = destino !== 'celula';
+        vistas.adn.hidden = destino !== 'adn';
+        // Oculta el panel de la célula al cambiar de vista
+        document.getElementById('info-panel').hidden = true;
+        document.getElementById('info-adn').hidden = true;
+      });
+    });
 
-
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Partes de un computador presentado de forma interactiva 3D</title>
-  <!-- Script oficial de Google Model Viewer -->
-  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
-  <link rel="stylesheet" href="style.css">
-  <style>
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background-color: #111827;
-      color: #f9fafb;
-      display: flex;
-      flex-direction: column;
-      height: 100vh;
-    }
-    header {
-      padding: 1rem;
-      text-align: center;
-      background-color: #1f2937;
-      border-bottom: 1px solid #374151;
-    }
-    header h1 {
-      margin: 0;
-      font-size: 1.25rem;
-    }
-    model-viewer {
-      width: 100%;
-      flex: 1;
-      background-color: #111827;
-      --poster-color: transparent;
-    }
-
-    /* Panel de información de la parte seleccionada */
-    .info-panel {
-      position: fixed;
-      bottom: 16px;
-      left: 16px;
-      right: 16px;
-      max-width: 360px;
-      margin: 0 auto;
-      background: #1f2937;
-      color: #f9fafb;
-      padding: 12px 16px;
-      border: 1px solid #374151;
-      border-radius: 10px;
-      font-size: 14px;
-      z-index: 20;
-    }
-    .info-panel[hidden] {
-      display: none;
-    }
-
-    /* Botón para restablecer la vista */
-    .reset-button {
-      position: fixed;
-      top: 12px;
-      right: 12px;
-      z-index: 20;
-      padding: 8px 12px;
-      border: 0;
-      border-radius: 8px;
-      background: #38bdf8;
-      color: #111827;
-      font-weight: 700;
-      cursor: pointer;
-    }
-  </style>
-</head>
-
-<body>
-  <header>
-    <h1>Modelo 3D sobre: Las partes de un computador</h1>
-    <p class="subtitle">Estructura y definición fundamental</p>
-  </header>
-  <!-- Se pega la etiqueta de <model-viewer> prviamente exportada del editor -->
-  <model-viewer src="ADN.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls tone-mapping="neutral" poster="poster.webp" shadow-intensity="1">
-    <button class="Hotspot" slot="hotspot-1" data-position="-0.024272485895907595m 0.4800378045429361m 0.27013402134996645m" data-normal="-0.7863165052903663m -0.04781357683825207m 0.6159709533556578m" data-visibility-attribute="visible">
-        <div class="HotspotAnnotation">1. Esqueleto de azúcar-fosfato</div>
-    </button><button class="Hotspot" slot="hotspot-2" data-position="0.09887808600421391m 0.1627614505376459m 0.23631187649451513m" data-normal="-0.4816248249032884m 0.16332263853803392m 0.861024531461126m" data-visibility-attribute="visible">
-        <div class="HotspotAnnotation">2. Bases nitrogenadas</div>
-    </button><button class="Hotspot" slot="hotspot-3" data-position="0.02798316846156214m -0.13512248874797872m 0.30528428670814073m" data-normal="-0.1778347894776486m -0.04408534251374502m 0.9830723626604942m" data-visibility-attribute="visible">
-        <div class="HotspotAnnotation">3. Doble hélice</div>
-    </button>
-    <div class="progress-bar hide" slot="progress-bar">
-        <div class="update-bar"></div>
-    </div>
-    <button slot="ar-button" id="ar-button">
-        Ver en tú espacio 
-    </button>
-    
-</model-viewer>
+    // Hotspots y reinicio de la vista del ADN
+    const viewerAdn = document.getElementById('viewer-adn');
+    const infoAdn = document.getElementById('info-adn');
+    document.querySelectorAll('.punto-adn').forEach(punto => {
+      punto.addEventListener('click', () => {
+        viewerAdn.cameraTarget = punto.dataset.position;
+        const titulo = document.createElement('strong');
+        titulo.textContent = punto.querySelector('.anotacion-adn').textContent;
+        const descripcion = document.createElement('p');
+        descripcion.textContent = punto.dataset.description;
+        descripcion.style.margin = '6px 0 0';
+        infoAdn.replaceChildren(titulo, descripcion);
+        infoAdn.hidden = false;
+      });
+    });
+    document.getElementById('reset-adn').addEventListener('click', () => {
+      viewerAdn.cameraTarget = 'auto auto auto';
+      viewerAdn.cameraOrbit = 'auto auto auto';
+      infoAdn.hidden = true;
+    });
+  </script>
 </body>
 </html>
