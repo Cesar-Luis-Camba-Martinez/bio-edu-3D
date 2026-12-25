@@ -1,0 +1,12 @@
+{
+  "background_color": "#111827",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Bio Edu 3D",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "BioEdu3D",
+  "start_url": "https://cesar-luis-camba-martinez.github.io/bio-edu-3D/",
+  "theme_color": "#111827",
+  "description": "Curso interactivo de biología con modelos 3D para 1.º BGU Ciencias."
+}
