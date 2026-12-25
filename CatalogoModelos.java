@@ -32,8 +32,20 @@ public class CatalogoModelos {
             new Parte("bacteria", "Bacteria", "Célula procariota, sin núcleo delimitado por membrana."),
             new Parte("flagelo", "Flagelo", "Filamento que permite el movimiento de algunas bacterias."),
             new Parte("capside", "Cápside", "Cubierta proteica que protege el material genético del virus."),
-            new Parte("espigas", "Espigas", "Proteínas que el virus usa para unirse a las células huésped."))));
-
+            new Parte("espigas", "Espigas", "Proteínas que el virus usa para unirse a las células huésped."))),
+        new Modulo("cloroplasto", "Cloroplasto", "Nutrición en las plantas: fotosíntesis", List.of(
+            new Parte("membrana-externa", "Membrana externa", "Envuelve el cloroplasto y regula el paso de sustancias."),
+            new Parte("membrana-interna", "Membrana interna", "Rodea el estroma y controla el intercambio con el citoplasma."),
+            new Parte("estroma", "Estroma", "Líquido interno donde ocurre la fase oscura de la fotosíntesis."),
+            new Parte("tilacoide", "Tilacoide", "Sacos aplanados donde se capta la luz y se produce ATP."))),
+        new Modulo("neurona", "Neurona", "Sistema nervioso: transmisión del impulso nervioso", List.of(
+            new Parte("soma", "Soma", "Cuerpo celular que contiene el núcleo y recibe señales."),
+            new Parte("dendrita", "Dendritas", "Prolongaciones que reciben impulsos de otras neuronas."),
+            new Parte("axon", "Axón", "Prolongación que conduce el impulso eléctrico hacia otras células."),
+            new Parte("mielina", "Vaina de mielina", "Capa aislante que acelera la transmisión del impulso."),
+            new Parte("nodo-ranvier", "Nodos de Ranvier", "Huecos entre segmentos de mielina donde el impulso se regenera."),
+            new Parte("terminal", "Terminal axónica", "Extremo que libera neurotransmisores hacia la siguiente célula."))));
+    
     public static void main(String[] args) throws IOException {
         Path salida = Paths.get(args.length > 0 ? args[0] : "modulos/catalogo.json");
         Files.createDirectories(salida.toAbsolutePath().getParent());
