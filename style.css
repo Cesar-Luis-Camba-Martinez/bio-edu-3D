@@ -108,7 +108,7 @@ h3 { font-size: 1.15rem; }
   pointer-events: none;
 }
 
-/* Tarjeta con el nombre de las partes del computador */
+/* Tarjeta con el nombre de las partes de la célula, el ADN y la mitocondria*/
 .HotspotAnnotation {
   background: #ffffff;
   border-radius: 6px;
@@ -125,7 +125,7 @@ h3 { font-size: 1.15rem; }
   white-space: nowrap;
 }
 
-/* Ocultar el texto cuando el punto está detrás de las partes del computador */
+/* Ocultar el texto cuando el punto está detrás de las partes de la célula, el ADN y la mitocondria.*/
 .Hotspot:not([data-visible]) > * {
   opacity: 0;
   pointer-events: none;
