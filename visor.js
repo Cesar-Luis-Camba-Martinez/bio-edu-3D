@@ -169,7 +169,7 @@ function animar() {
 animar();
 
 // Carga del catálogo: hay que servir la carpeta con un servidor local (ver README del build).
-fetch("catalogo.json")
+fetch("modulos/catalogo.json")
   .then(r => r.json())
   .then(datos => {
     const botones = document.getElementById("botones");
@@ -182,5 +182,5 @@ fetch("catalogo.json")
     seleccionar(datos.modulos[0]);
   })
   .catch(() => {
-    document.getElementById("parte-nombre").textContent = "No se pudo cargar catalogo.json";
+    document.getElementById("parte-nombre").textContent = "No se pudo cargar modulos/catalogo.json";
   });
