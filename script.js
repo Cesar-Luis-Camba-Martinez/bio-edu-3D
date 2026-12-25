@@ -282,7 +282,7 @@ customElements.whenDefined('model-viewer').then(() => {
   // Mensaje si el modelo no se puede cargar
   viewer.addEventListener('error', () => {
     progressBar.classList.add('hide');
-    info.textContent = 'No se pudo cargar el modelo 3D. Revisa que computer.glb esté en la misma carpeta y que la página se abra desde un servidor local.';
+    info.textContent = 'No se pudo cargar el modelo 3D. Revisa que celula_animal.glb esté en la misma carpeta y que la página se abra desde un servidor local.';
     info.hidden = false;
   });
 
