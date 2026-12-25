@@ -117,6 +117,61 @@ const constructores = {
     virus.position.x = 2.5;
     g.add(virus);
     return g;
+  },
+
+  cloroplasto() {
+    const g = new THREE.Group();
+    g.add(malla(new THREE.SphereGeometry(2.4, 48, 32), 0x58cc02, "membrana-externa", [0, 0, 0], [1.5, 0.9, 0.9], 0.2));
+    g.add(malla(new THREE.SphereGeometry(2.2, 48, 32), 0x9be7ff, "membrana-interna", [0, 0, 0], [1.38, 0.8, 0.8], 0.25));
+    g.add(malla(new THREE.SphereGeometry(2.0, 48, 32), 0xd9f7c2, "estroma", [0, 0, 0], [1.25, 0.72, 0.72], 0.3));
+    // Grana: pilas de tilacoides (discos) orientadas a lo largo del eje X
+    [[-1, 0.6, 0.3], [0.4, -0.5, 0.2], [1.1, 0.5, -0.4]].forEach(([x, y, z]) => {
+      for (let j = 0; j < 3; j++) {
+        const disco = malla(new THREE.CylinderGeometry(0.5, 0.5, 0.1, 28), 0x2e8b57, "tilacoide", [x + (j - 1) * 0.22, y, z]);
+        disco.rotation.z = Math.PI / 2;
+        g.add(disco);
+      }
+    });
+    return g;
+  },
+
+  neurona() {
+    const g = new THREE.Group();
+    g.add(malla(new THREE.SphereGeometry(0.9, 32, 24), 0xffc800, "soma"));
+
+    // Dendritas: tres prolongaciones cortas que salen del soma
+    [
+      [[-0.8, 0.5, 0], [-1.6, 1.4, 0.4], [-2.6, 1.1, -0.3]],
+      [[-0.7, -0.6, 0.3], [-1.5, -1.6, 0.2], [-2.4, -1.2, 0.8]],
+      [[-0.2, 0.9, -0.5], [-0.6, 2, -1.2], [-1.2, 2.4, -1]]
+    ].forEach(pts => {
+      const curva = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)));
+      g.add(malla(new THREE.TubeGeometry(curva, 24, 0.09, 8), 0x7ec8e3, "dendrita"));
+    });
+
+    // Axón y su eje de referencia
+    const eje = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0.8, 0, 0), new THREE.Vector3(3, 0.3, 0), new THREE.Vector3(6, 0, 0)
+    ]);
+    g.add(malla(new THREE.TubeGeometry(eje, 60, 0.05, 8), 0xffe066, "axon"));
+
+    // Vaina de mielina en cuatro segmentos separados por nodos de Ranvier
+    [[0.12, 0.26], [0.34, 0.48], [0.56, 0.7], [0.78, 0.92]].forEach(([a, b]) => {
+      const pts = [];
+      for (let t = a; t <= b + 1e-6; t += 0.02) pts.push(eje.getPointAt(t));
+      g.add(malla(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 10, 0.2, 12), 0xfff3d6, "mielina", [0, 0, 0], [1, 1, 1], 0.85));
+    });
+    [0.30, 0.52, 0.74].forEach(t => {
+      const p = eje.getPointAt(t);
+      g.add(malla(new THREE.SphereGeometry(0.09, 12, 8), 0xff4b4b, "nodo-ranvier", [p.x, p.y, p.z]));
+    });
+
+    // Terminal axónica: pequeñas esferas al final del axón
+    const fin = eje.getPointAt(1);
+    [[0, 0.25, 0], [0.1, -0.2, 0.15], [0.1, -0.05, -0.2]].forEach(([x, y, z]) => {
+      g.add(malla(new THREE.SphereGeometry(0.14, 12, 8), 0xff8c42, "terminal", [fin.x + x, fin.y + y, fin.z + z]));
+    });
+    return g;
   }
 };
 
