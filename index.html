@@ -247,6 +247,37 @@
     <button id="reset-adn" class="reset-button" type="button">Restablecer vista</button>
   </section>
 
+<!-- Vista 3: mitocondría (la controla el script de esta página) -->
+  <section class="visor" id="vista-adn" hidden>
+    <h2>Modelo 3D: mitocondria</h2>
+
+  <model-viewer src="mitocondrias.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls tone-mapping="neutral" poster="poster.webp" shadow-intensity="1">
+    <button class="Hotspot" slot="hotspot-1" data-position="0.24984513205109107m 0.053241226050340845m -0.030335692946533224m" data-normal="-0.6514897025324683m 0.01751503489976324m 0.7584552663450997m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">1. ADN</div>
+    </button><button class="Hotspot" slot="hotspot-2" data-position="0.20731303783165392m 0.124425363815868m -0.009248001607343473m" data-normal="0.06832673780606159m 0.8136770247865955m 0.577287758605027m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">2. Ribosomas</div>
+    </button><button class="Hotspot" slot="hotspot-3" data-position="0.13540678489560296m 0.13021098475190152m -0.0714194578552574m" data-normal="-0.4669187767486786m -0.2355677079426592m 0.8523465908268536m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">3. Matriz</div>
+    </button><button class="Hotspot" slot="hotspot-4" data-position="0.14007539033093883m 0.1686299087348512m -0.07668936700295799m" data-normal="-0.30746635080317714m -0.19686324898614313m 0.9309722360642113m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">4. Membrana externa</div>
+    </button><button class="Hotspot" slot="hotspot-5" data-position="0.09862238645430874m 0.16028840592947527m -0.058788472788590965m" data-normal="2.1070350761148242e-8m 0.9568661538136437m 0.2905291098769344m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">5. Crestas</div>
+    </button><button class="Hotspot" slot="hotspot-6" data-position="-0.39645297708644417m 0.23690786590017562m -0.017828286554191677m" data-normal="-0.1076095364565247m -0.14278706055379747m 0.9838861941312207m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">6. Porción F1</div>
+    </button><button class="Hotspot" slot="hotspot-7" data-position="-0.3798476040649804m 0.24625087114616417m -0.025128402394023266m" data-normal="0.3563774688056935m 0.9334539072874383m -0.04072962923305198m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">7. Porción F0</div>
+    </button><button class="Hotspot" slot="hotspot-8" data-position="-0.2253182875027094m 0.1351796502190449m -0.09264172892267382m" data-normal="0.2744576672530313m -0.22662181086941746m 0.9345135331948331m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">8. Espacio intermenbrana</div>
+    </button>
+    <div class="progress-bar hide" slot="progress-bar">
+        <div class="update-bar"></div>
+    </div>
+    <button slot="ar-button" id="ar-button">
+        Ver en tu espacio
+    </button>
+</model-viewer>
+
+
   <main id="app"></main>
 
   <footer>
