@@ -1,43 +1,46 @@
-# Bio Edu 3D: compila el generador Java, crea modulos/catalogo.json y lo valida con Scala.
+# Bio Edu 3D: compila el generador Java, crea modulos/catalogo.json, lo valida con Scala
+# y genera preguntas de práctica con Nim.
 # Uso (desde esta carpeta):
-#   ninja          compila, genera y valida
-#   ninja clean    borra build/ y el catálogo generado
+#   ninja             compila, genera y valida
+#   ninja preguntas   genera modulos/preguntas.txt
+#   ninja clean       borra build/, modulos/catalogo.json y modulos/preguntas.txt
 
 javac  = javac
 java   = java
 scalac = scalac
 scala  = scala
+nim    = nim
 
 rule compilar_java
   command = mkdir -p build/java && $javac -d build/java $in && touch $out
   description = javac $in
 
 rule generar_catalogo
-  command = $java -cp build/java bio.CatalogoModelos modulos/catalogo.json
+  command = mkdir -p modulos && $java -cp build/java bio.CatalogoModelos modulos/catalogo.json
   description = generando modulos/catalogo.json
 
 rule validar_scala
   command = mkdir -p build/scala && $scalac -d build/scala $in && $scala -cp build/scala bio.ValidadorCatalogo modulos/catalogo.json && touch $out
   description = validando catálogo con Scala
 
+rule preguntas_nim
+  command = mkdir -p modulos && $nim r --hints:off --verbosity:0 $in modulos/catalogo.json > ${out}.tmp && mv ${out}.tmp $out
+  description = generando preguntas con Nim
+
 rule limpiar
-  command = rm -rf build modulos/catalogo.json
+  command = rm -rf build modulos/catalogo.json modulos/preguntas.txt modulos/preguntas.txt.tmp
   description = limpiando
 
 build build/java.ok: compilar_java java/src/bio/CatalogoModelos.java
 
-build modulos/catalogo.json: generar_catalogo | build/java.ok
+build modulos/catalogo.json: generar_catalogo build/java.ok
 
-build build/validado.ok: validar_scala scala/src/bio/ValidadorCatalogo.scala | modulos/catalogo.json
+build build/validado.ok: validar_scala scala/src/bio/ValidadorCatalogo.scala modulos/catalogo.json
 
-build clean: limpiar
-
-rule preguntas_nim
-  command = nim r --hints:off nim/preguntas.nim modulos/catalogo.json > modulos/preguntas.txt
-  description = generando preguntas con Nim
-
-build modulos/preguntas.txt: preguntas_nim nim/preguntas.nim | modulos/catalogo.json
+build modulos/preguntas.txt: preguntas_nim nim/preguntas.nim modulos/catalogo.json
 
 build preguntas: phony modulos/preguntas.txt
+
+build clean: limpiar
 
 default build/validado.ok
