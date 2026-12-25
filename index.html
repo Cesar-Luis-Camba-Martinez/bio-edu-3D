@@ -21,6 +21,7 @@
       background: #1f2937;
       border-bottom: 1px solid #374151;
     }
+    .visor[hidden] { display: none; }
     model-viewer {
       width: 100%;
       height: 60vh;
@@ -70,7 +71,7 @@
     }
     .info-panel[hidden] { display: none; }
 
-    /* Panel de información del modelo de ADN */
+    /* Panel de información de los modelos de ADN y mitocondria */
     .info-adn {
       position: absolute;
       bottom: 16px;
@@ -103,8 +104,8 @@
       cursor: pointer;
     }
 
-    /* Puntos y etiquetas del modelo de ADN (independientes de los de la célula) */
-    .punto-adn {
+    /* Puntos y etiquetas del modelo de ADN */
+    .punto-adn, .punto-mito {
       background: #ffffff;
       border-radius: 32px;
       border: 0;
@@ -116,7 +117,7 @@
       padding: 6px;
       position: relative;
     }
-    .anotacion-adn {
+    .anotacion-adn, .anotacion-mito {
       background: #ffffff;
       border-radius: 6px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
@@ -132,8 +133,8 @@
       white-space: nowrap;
     }
     @media (max-width: 600px) {
-      .punto-adn { height: 12px; width: 12px; padding: 3px; }
-      .anotacion-adn { font-size: 8px; padding: 2px 5px; left: calc(100% + 4px); }
+      .punto-adn, .punto-mito { height: 12px; width: 12px; padding: 3px; }
+      .anotacion-adn, .anotacion-mito { font-size: 8px; padding: 2px 5px; left: calc(100% + 4px); }
     }
 
     /* Barra de progreso de carga */
@@ -169,6 +170,7 @@
   <nav class="tabs" role="tablist">
     <button class="tab" role="tab" aria-selected="true" data-vista="celula">Célula animal</button>
     <button class="tab" role="tab" aria-selected="false" data-vista="adn">Doble hélice del ADN</button>
+    <button class="tab" role="tab" aria-selected="false" data-vista="mito">Mitocondria</button>
   </nav>
 
   <!-- Vista 1: célula animal (la controla script.js) -->
@@ -205,7 +207,7 @@
         <div class="update-bar"></div>
       </div>
 
-      <button slot="ar-button" id="ar-button">
+      <button slot="ar-button" id="ar-button-celula">
         Ver en tu espacio
       </button>
     </model-viewer>
@@ -221,7 +223,7 @@
   <section class="visor" id="vista-adn" hidden>
     <h2>Modelo 3D: la doble hélice del ADN</h2>
 
-    <model-viewer id="viewer-adn" src="ADN.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls tone-mapping="neutral" poster="poster-1.webp" shadow-intensity="1">
+    <model-viewer id="viewer-adn" src="ADN.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls tone-mapping="neutral" poster="poster.webp" shadow-intensity="1">
       <button class="punto-adn" slot="hotspot-1" data-position="-0.024272485895907595m 0.4800378045429361m 0.27013402134996645m" data-normal="-0.7863165052903663m -0.04781357683825207m 0.6159709533556578m" data-visibility-attribute="visible" data-description="Cadena externa formada por azúcares (desoxirribosa) y grupos fosfato que sostienen la molécula.">
         <div class="anotacion-adn">1. Esqueleto de azúcar-fosfato</div>
       </button>
@@ -245,36 +247,48 @@
     <button id="reset-adn" class="reset-button" type="button">Restablecer vista</button>
   </section>
 
-<!-- Vista 3: mitocondría (la controla el script de esta página) -->
-  <section class="visor" id="vista-adn" hidden>
+  <!-- Vista 3: mitocondria (la controla el script de esta página) -->
+  <section class="visor" id="vista-mito" hidden>
     <h2>Modelo 3D: mitocondria</h2>
 
-  <model-viewer src="mitocondrias.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls tone-mapping="neutral" poster="poster.webp" shadow-intensity="1">
-    <button class="Hotspot" slot="hotspot-1" data-position="0.24984513205109107m 0.053241226050340845m -0.030335692946533224m" data-normal="-0.6514897025324683m 0.01751503489976324m 0.7584552663450997m" data-visibility-attribute="visible">
-        <div class="HotspotAnnotation">1. ADN</div>
-    </button><button class="Hotspot" slot="hotspot-2" data-position="0.20731303783165392m 0.124425363815868m -0.009248001607343473m" data-normal="0.06832673780606159m 0.8136770247865955m 0.577287758605027m" data-visibility-attribute="visible">
-        <div class="HotspotAnnotation">2. Ribosomas</div>
-    </button><button class="Hotspot" slot="hotspot-3" data-position="0.13540678489560296m 0.13021098475190152m -0.0714194578552574m" data-normal="-0.4669187767486786m -0.2355677079426592m 0.8523465908268536m" data-visibility-attribute="visible">
-        <div class="HotspotAnnotation">3. Matriz</div>
-    </button><button class="Hotspot" slot="hotspot-4" data-position="0.14007539033093883m 0.1686299087348512m -0.07668936700295799m" data-normal="-0.30746635080317714m -0.19686324898614313m 0.9309722360642113m" data-visibility-attribute="visible">
-        <div class="HotspotAnnotation">4. Membrana externa</div>
-    </button><button class="Hotspot" slot="hotspot-5" data-position="0.09862238645430874m 0.16028840592947527m -0.058788472788590965m" data-normal="2.1070350761148242e-8m 0.9568661538136437m 0.2905291098769344m" data-visibility-attribute="visible">
-        <div class="HotspotAnnotation">5. Crestas</div>
-    </button><button class="Hotspot" slot="hotspot-6" data-position="-0.39645297708644417m 0.23690786590017562m -0.017828286554191677m" data-normal="-0.1076095364565247m -0.14278706055379747m 0.9838861941312207m" data-visibility-attribute="visible">
-        <div class="HotspotAnnotation">6. Porción F1</div>
-    </button><button class="Hotspot" slot="hotspot-7" data-position="-0.3798476040649804m 0.24625087114616417m -0.025128402394023266m" data-normal="0.3563774688056935m 0.9334539072874383m -0.04072962923305198m" data-visibility-attribute="visible">
-        <div class="HotspotAnnotation">7. Porción F0</div>
-    </button><button class="Hotspot" slot="hotspot-8" data-position="-0.2253182875027094m 0.1351796502190449m -0.09264172892267382m" data-normal="0.2744576672530313m -0.22662181086941746m 0.9345135331948331m" data-visibility-attribute="visible">
-        <div class="HotspotAnnotation">8. Espacio intermenbrana</div>
-    </button>
-    <div class="progress-bar hide" slot="progress-bar">
-        <div class="update-bar"></div>
-    </div>
-    <button slot="ar-button" id="ar-button">
-        Ver en tu espacio
-    </button>
-</model-viewer>
+    <model-viewer id="viewer-mito" src="mitocondrias.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls tone-mapping="neutral" poster="poster.webp" shadow-intensity="1">
+      <button class="punto-mito" slot="hotspot-1" data-position="0.24984513205109107m 0.053241226050340845m -0.030335692946533224m" data-normal="-0.6514897025324683m 0.01751503489976324m 0.7584552663450997m" data-visibility-attribute="visible" data-description="ADN propio de la mitocondria, con genes necesarios para algunas de sus proteínas.">
+        <div class="anotacion-mito">1. ADN</div>
+      </button>
+      <button class="punto-mito" slot="hotspot-2" data-position="0.20731303783165392m 0.124425363815868m -0.009248001607343473m" data-normal="0.06832673780606159m 0.8136770247865955m 0.577287758605027m" data-visibility-attribute="visible" data-description="Ribosomas propios de la mitocondria que fabrican parte de sus proteínas.">
+        <div class="anotacion-mito">2. Ribosomas</div>
+      </button>
+      <button class="punto-mito" slot="hotspot-3" data-position="0.13540678489560296m 0.13021098475190152m -0.0714194578552574m" data-normal="-0.4669187767486786m -0.2355677079426592m 0.8523465908268536m" data-visibility-attribute="visible" data-description="Espacio interno donde ocurre el ciclo de Krebs y parte de la oxidación de moléculas.">
+        <div class="anotacion-mito">3. Matriz</div>
+      </button>
+      <button class="punto-mito" slot="hotspot-4" data-position="0.14007539033093883m 0.1686299087348512m -0.07668936700295799m" data-normal="-0.30746635080317714m -0.19686324898614313m 0.9309722360642113m" data-visibility-attribute="visible" data-description="Envuelve la mitocondria y deja pasar moléculas pequeñas.">
+        <div class="anotacion-mito">4. Membrana externa</div>
+      </button>
+      <button class="punto-mito" slot="hotspot-5" data-position="0.09862238645430874m 0.16028840592947527m -0.058788472788590965m" data-normal="2.1070350761148242e-8m 0.9568661538136437m 0.2905291098769344m" data-visibility-attribute="visible" data-description="Pliegues de la membrana interna que aumentan la superficie para la producción de ATP.">
+        <div class="anotacion-mito">5. Crestas</div>
+      </button>
+      <button class="punto-mito" slot="hotspot-6" data-position="-0.39645297708644417m 0.23690786590017562m -0.017828286554191677m" data-normal="-0.1076095364565247m -0.14278706055379747m 0.9838861941312207m" data-visibility-attribute="visible" data-description="Parte de la ATP sintasa que sintetiza ATP en la matriz.">
+        <div class="anotacion-mito">6. Porción F1</div>
+      </button>
+      <button class="punto-mito" slot="hotspot-7" data-position="-0.3798476040649804m 0.24625087114616417m -0.025128402394023266m" data-normal="0.3563774688056935m 0.9334539072874383m -0.04072962923305198m" data-visibility-attribute="visible" data-description="Parte de la ATP sintasa incrustada en la membrana interna que canaliza protones.">
+        <div class="anotacion-mito">7. Porción F0</div>
+      </button>
+      <button class="punto-mito" slot="hotspot-8" data-position="-0.2253182875027094m 0.1351796502190449m -0.09264172892267382m" data-normal="0.2744576672530313m -0.22662181086941746m 0.9345135331948331m" data-visibility-attribute="visible" data-description="Espacio entre la membrana interna y la externa donde se acumulan protones.">
+        <div class="anotacion-mito">8. Espacio intermembrana</div>
+      </button>
 
+      <div class="progress-bar hide" slot="progress-bar">
+        <div class="update-bar"></div>
+      </div>
+
+      <button slot="ar-button" id="ar-button-mito">
+        Ver en tu espacio
+      </button>
+    </model-viewer>
+
+    <div id="info-mito" class="info-adn" hidden></div>
+    <button id="reset-mito" class="reset-button" type="button">Restablecer vista</button>
+  </section>
 
   <main id="app"></main>
 
@@ -284,40 +298,51 @@
 
   <script src="script.js"></script>
   <script>
-    // Cambio de pestañas
-    const vistas = { celula: document.getElementById('vista-celula'), adn: document.getElementById('vista-adn') };
+    // Cambio de pestañas (tres vistas)
+    const vistas = {
+      celula: document.getElementById('vista-celula'),
+      adn: document.getElementById('vista-adn'),
+      mito: document.getElementById('vista-mito')
+    };
     document.querySelectorAll('.tab').forEach(tab => {
       tab.addEventListener('click', () => {
         const destino = tab.dataset.vista;
         document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t === tab)));
-        vistas.celula.hidden = destino !== 'celula';
-        vistas.adn.hidden = destino !== 'adn';
-        // Oculta el panel de la célula al cambiar de vista
+        Object.entries(vistas).forEach(([clave, seccion]) => {
+          seccion.hidden = clave !== destino;
+        });
+        // Oculta los paneles de información al cambiar de vista
         document.getElementById('info-panel').hidden = true;
         document.getElementById('info-adn').hidden = true;
+        document.getElementById('info-mito').hidden = true;
       });
     });
 
-    // Hotspots y reinicio de la vista del ADN
-    const viewerAdn = document.getElementById('viewer-adn');
-    const infoAdn = document.getElementById('info-adn');
-    document.querySelectorAll('.punto-adn').forEach(punto => {
-      punto.addEventListener('click', () => {
-        viewerAdn.cameraTarget = punto.dataset.position;
-        const titulo = document.createElement('strong');
-        titulo.textContent = punto.querySelector('.anotacion-adn').textContent;
-        const descripcion = document.createElement('p');
-        descripcion.textContent = punto.dataset.description;
-        descripcion.style.margin = '6px 0 0';
-        infoAdn.replaceChildren(titulo, descripcion);
-        infoAdn.hidden = false;
+    // Configura puntos, información y restablecer para un modelo
+    function configurarModelo({ viewerId, clasePunto, claseAnotacion, infoId, resetId }) {
+      const viewer = document.getElementById(viewerId);
+      const info = document.getElementById(infoId);
+      document.querySelectorAll('.' + clasePunto).forEach(punto => {
+        punto.addEventListener('click', () => {
+          viewer.cameraTarget = punto.dataset.position;
+          const titulo = document.createElement('strong');
+          titulo.textContent = punto.querySelector('.' + claseAnotacion).textContent;
+          const descripcion = document.createElement('p');
+          descripcion.textContent = punto.dataset.description;
+          descripcion.style.margin = '6px 0 0';
+          info.replaceChildren(titulo, descripcion);
+          info.hidden = false;
+        });
       });
-    });
-    document.getElementById('reset-adn').addEventListener('click', () => {
-      viewerAdn.cameraTarget = 'auto auto auto';
-      viewerAdn.cameraOrbit = 'auto auto auto';
-      infoAdn.hidden = true;
-    });
+      document.getElementById(resetId).addEventListener('click', () => {
+        viewer.cameraTarget = 'auto auto auto';
+        viewer.cameraOrbit = 'auto auto auto';
+        info.hidden = true;
+      });
+    }
+
+    configurarModelo({ viewerId: 'viewer-adn', clasePunto: 'punto-adn', claseAnotacion: 'anotacion-adn', infoId: 'info-adn', resetId: 'reset-adn' });
+    configurarModelo({ viewerId: 'viewer-mito', clasePunto: 'punto-mito', claseAnotacion: 'anotacion-mito', infoId: 'info-mito', resetId: 'reset-mito' });
   </script>
 </body>
 </html>
