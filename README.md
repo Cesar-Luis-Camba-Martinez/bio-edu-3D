@@ -57,7 +57,9 @@ proyecto/
 ├── style.css                       Estilos compartidos
 ├── celula_animal.glb               Modelo 3D de la célula animal
 ├── ADN.glb                         Modelo 3D de la doble hélice del ADN
-├── poster.webp                     Imagen de carga de los modelos
+├── poster.webp                       Imagen de carga de los modelos
+├── poster-1.webp                     Imagen de carga de los modelos
+├── poster-2.webp                     Imagen de carga de los modelos
 ├── build.ninja                     Automatiza compilación, generación, validación y preguntas
 ├── java/src/bio/CatalogoModelos.java   Genera modulos/catalogo.json
 ├── scala/src/bio/ValidadorCatalogo.scala Comprueba que el catálogo tenga todos los módulos y partes
