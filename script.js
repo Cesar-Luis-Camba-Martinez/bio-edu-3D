@@ -244,6 +244,7 @@ const CAPITULOS = [
 const CLAVE = "bioquest_1bgu";
 let estado = cargar();
 let cap = null, lec = null, idxLec = 0, paso = 0, pregIdx = 0, vidas = 3, aciertos = 0;
+let inicioQuiz = 0;
 
 const app = document.getElementById("app");
 const xpEl = document.getElementById("xp");
@@ -326,6 +327,7 @@ function mostrarDialogo() {
 
 function iniciarQuiz() {
   pregIdx = 0; vidas = 3; aciertos = 0;
+  inicioQuiz = Date.now();
   mostrarPregunta();
 }
 
@@ -386,6 +388,10 @@ function terminar() {
   guardar();
   pintarXP();
 
+  const tiempoSeg = Math.round((Date.now() - inicioQuiz) / 1000);
+  return mostrarResultado({ total, aciertos, ganado, aprobada, tiempoSeg });
+
+  // Bloque anterior del resumen (ya no se ejecuta; se conserva por no borrar líneas)
   const estrellas = aciertos === total ? 3 : aprobada ? 2 : aciertos > 0 ? 1 : 0;
   const boton = crear("button", "principal", aprobada ? "Volver a la ruta" : "Reintentar");
   boton.onclick = aprobada ? () => ruta(cap) : iniciarQuiz;
@@ -393,6 +399,46 @@ function terminar() {
     crear("h2", "titulo", aprobada ? "¡Lección superada!" : "Sigue practicando"),
     crear("p", "estrellas", "★".repeat(estrellas) + "☆".repeat(3 - estrellas)),
     crear("p", "", `Aciertos: ${aciertos}/${total} · XP ganado: +${ganado}`),
+    boton
+  );
+}
+
+// Pantalla de resultado (estilo "lección completada") con los datos reales del quiz
+function mostrarResultado({ total, aciertos, ganado, aprobada, tiempoSeg }) {
+  const porcentaje = Math.round((aciertos / total) * 100);
+  const minutos = Math.floor(tiempoSeg / 60);
+  const segundos = String(tiempoSeg % 60).padStart(2, "0");
+  const titulo = porcentaje === 100 ? "¡Perfecto!" : aprobada ? "¡Cuánta energía!" : "Sigue practicando";
+  const subtitulo = aprobada
+    ? "¡Eso sí que es mover a gran velocidad!"
+    : "Repasa la discusión y vuelve a intentarlo.";
+  const estrellasNum = aciertos === total ? 3 : aprobada ? 2 : aciertos > 0 ? 1 : 0;
+
+  const tarjeta = (clase, cabecera, icono, valor) => {
+    const t = crear("div", `res-stat ${clase}`);
+    t.append(
+      crear("span", "res-stat-cabecera", cabecera),
+      crear("span", "res-stat-icono", icono),
+      crear("span", "res-stat-valor", valor)
+    );
+    return t;
+  };
+  const stats = crear("div", "res-stats");
+  stats.append(
+    tarjeta("res-amarillo", "EXP ganada", "⚡", `+${ganado}`),
+    tarjeta("res-verde", "Aciertos", "🎯", `${porcentaje} %`),
+    tarjeta("res-azul", "Tiempo", "⏱️", `${minutos}:${segundos}`)
+  );
+
+  const boton = crear("button", "res-boton", aprobada ? "RECIBIR EXP" : "REINTENTAR");
+  boton.onclick = aprobada ? () => ruta(cap) : iniciarQuiz;
+
+  mostrar(
+    crear("div", "res-personaje", aprobada ? "🏃" : "🤔"),
+    crear("h2", "res-titulo", titulo),
+    crear("p", "res-subtitulo", subtitulo),
+    crear("p", "estrellas", "★".repeat(estrellasNum) + "☆".repeat(3 - estrellasNum)),
+    stats,
     boton
   );
 }
