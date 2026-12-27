@@ -178,3 +178,34 @@ h3 { font-size: 1.15rem; }
   color: #8493a8;
   text-align: center;
 }
+
+/* Pantalla de resultado (estilo "lección completada") */
+.res-personaje { font-size: 7rem; line-height: 1; text-align: center; margin: 8px 0; }
+.res-titulo { color: #ffc800; font-size: 1.8rem; font-weight: 800; text-align: center; margin: 12px 0 6px; }
+.res-subtitulo { color: #6b7280; font-size: 1.05rem; text-align: center; margin: 0 0 12px; }
+.res-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+.res-stat {
+  background: #fff; border: 2px solid; border-radius: 16px; overflow: hidden;
+  display: flex; flex-direction: column; align-items: stretch;
+}
+.res-stat-cabecera { color: #fff; font-size: .8rem; font-weight: 800; padding: 6px 4px; text-align: center; text-transform: uppercase; }
+.res-stat-icono { font-size: 1.8rem; text-align: center; padding-top: 10px; }
+.res-stat-valor { font-size: 1.3rem; font-weight: 800; text-align: center; padding: 6px 0 14px; }
+.res-amarillo { border-color: #ffc800; }
+.res-amarillo .res-stat-cabecera { background: #ffc800; }
+.res-amarillo .res-stat-valor { color: #e0a800; }
+.res-verde { border-color: #58cc02; }
+.res-verde .res-stat-cabecera { background: #58cc02; }
+.res-verde .res-stat-valor { color: #58cc02; }
+.res-azul { border-color: #1cb0f6; }
+.res-azul .res-stat-cabecera { background: #1cb0f6; }
+.res-azul .res-stat-valor { color: #1cb0f6; }
+.res-boton {
+  width: 100%; margin-top: 28px; padding: 16px; border: none; border-radius: 12px;
+  background: #1cb0f6; color: #fff; font: inherit; font-weight: 800; font-size: 1rem;
+  letter-spacing: .5px; border-bottom: 5px solid #1899d6; cursor: pointer;
+}
+@media (max-width: 600px) {
+  .res-personaje { font-size: 5rem; }
+  .res-stat-valor { font-size: 1.1rem; }
+}
