@@ -26,6 +26,30 @@ const CAPITULOS = [
           { p: "¿Qué organelo produce la mayor parte del ATP?", o: ["Ribosoma", "Mitocondria", "Lisosoma"], r: 1, exp: "La respiración celular ocurre en las mitocondrias." },
           { p: "¿Qué proceso libera energía a partir de la glucosa?", o: ["Fotosíntesis", "Respiración celular", "Digestión"], r: 1, exp: "La respiración celular oxida la glucosa para obtener ATP." }
         ]
+      },
+      {
+        id: "membrana", titulo: "Membrana plasmática",
+        dialogo: [
+          ["Ana", "La membrana plasmática rodea a la célula y controla qué entra y qué sale."],
+          ["Diego", "¿De qué está hecha?"],
+          ["Ana", "De una bicapa de fosfolípidos con proteínas incrustadas."]
+        ],
+        preguntas: [
+          { p: "¿Qué tipo de transporte no requiere gasto de energía?", o: ["Transporte activo", "Difusión simple", "Bomba de sodio y potasio"], r: 1, exp: "La difusión simple ocurre a favor del gradiente y no consume ATP." },
+          { p: "¿Qué componente forma la base estructural de la membrana?", o: ["Proteínas globulares", "Fosfolípidos en bicapa", "Almidón"], r: 1, exp: "La bicapa lipídica es la base de la membrana plasmática." }
+        ]
+      },
+      {
+        id: "nucleo-ribosomas", titulo: "Núcleo y ribosomas",
+        dialogo: [
+          ["Ana", "El núcleo guarda el ADN y dirige las actividades de la célula."],
+          ["Diego", "¿Y los ribosomas?"],
+          ["Ana", "Fabrican proteínas leyendo la información del ARN mensajero."]
+        ],
+        preguntas: [
+          { p: "¿Dónde se sintetizan las proteínas?", o: ["En los ribosomas", "En el núcleo", "En los lisosomas"], r: 0, exp: "Los ribosomas leen el ARN mensajero y unen los aminoácidos." },
+          { p: "¿Qué organelo carece de membrana?", o: ["Retículo endoplásmico", "Ribosoma", "Aparato de Golgi"], r: 1, exp: "Los ribosomas están formados por ARN ribosómico y proteínas, sin membrana." }
+        ]
       }
     ]
   },
@@ -55,6 +79,30 @@ const CAPITULOS = [
           { p: "¿Cómo se llama cada versión alternativa de un gen?", o: ["Cromosoma", "Alelo", "Genotipo"], r: 1, exp: "Los alelos son variantes de un mismo gen." },
           { p: "¿Qué describe el genotipo?", o: ["La combinación de alelos de un individuo", "El color de la piel", "El tamaño de la célula"], r: 0, exp: "El genotipo es la constitución genética del individuo." }
         ]
+      },
+      {
+        id: "leyes-mendel", titulo: "Leyes de Mendel",
+        dialogo: [
+          ["Ana", "Mendel cruzó plantas de guisante y descubrió patrones de herencia."],
+          ["Diego", "¿Qué observó en la primera generación?"],
+          ["Ana", "Que todos los descendientes mostraban el rasgo dominante."]
+        ],
+        preguntas: [
+          { p: "¿Qué tipo de cruce estudia la herencia de un solo carácter?", o: ["Monohíbrido", "Trihíbrido", "Recíproco"], r: 0, exp: "El cruce monohíbrido sigue un solo carácter." },
+          { p: "¿Qué alelo se manifiesta en el fenotipo cuando hay uno dominante y uno recesivo?", o: ["El recesivo", "El dominante", "Ninguno de los dos"], r: 1, exp: "El alelo dominante se expresa aunque esté en un solo ejemplar." }
+        ]
+      },
+      {
+        id: "mutaciones", titulo: "Mutaciones",
+        dialogo: [
+          ["Ana", "Una mutación es un cambio en la secuencia de ADN."],
+          ["Diego", "¿Todas las mutaciones son dañinas?"],
+          ["Ana", "No. Algunas no tienen efecto y otras pueden ser beneficiosas."]
+        ],
+        preguntas: [
+          { p: "¿Qué es una mutación?", o: ["Un cambio en la secuencia de ADN", "La división celular normal", "La unión de dos células"], r: 0, exp: "Las mutaciones alteran la información genética y se heredan si afectan a los gametos." },
+          { p: "¿Qué agente puede aumentar la frecuencia de mutaciones?", o: ["Radiación ultravioleta", "El agua potable", "El oxígeno del aire"], r: 0, exp: "La radiación UV puede dañar el ADN y provocar mutaciones." }
+        ]
       }
     ]
   },
@@ -71,6 +119,42 @@ const CAPITULOS = [
         preguntas: [
           { p: "¿Quién propuso la teoría de la selección natural?", o: ["Gregor Mendel", "Charles Darwin", "Louis Pasteur"], r: 1, exp: "Darwin la expuso en El origen de las especies." },
           { p: "¿Qué es una adaptación?", o: ["Un rasgo que aumenta la probabilidad de sobrevivir en un ambiente", "Un cambio de color temporal", "Una enfermedad hereditaria"], r: 0, exp: "Las adaptaciones son rasgos heredables útiles para sobrevivir." }
+        ]
+      },
+      {
+        id: "deriva", titulo: "Deriva genética",
+        dialogo: [
+          ["Ana", "En poblaciones pequeñas, el azar puede cambiar la frecuencia de los alelos."],
+          ["Diego", "¿Eso también es evolución?"],
+          ["Ana", "Sí. Cualquier cambio en las frecuencias génicas de una población es evolución, aunque no haya selección."]
+        ],
+        preguntas: [
+          { p: "¿Qué factor cambia las frecuencias alélicas al azar?", o: ["La deriva genética", "La mutación dirigida", "La fotosíntesis"], r: 0, exp: "La deriva genética es más intensa en poblaciones pequeñas." },
+          { p: "¿Qué es una población?", o: ["Un grupo de individuos de la misma especie que se reproducen entre sí", "Un conjunto de especies de un mismo lugar", "Un solo organismo con muchas células"], r: 0, exp: "Una población reúne individuos de la misma especie en un área determinada." }
+        ]
+      },
+      {
+        id: "especiacion", titulo: "Especiación",
+        dialogo: [
+          ["Ana", "Cuando dos poblaciones se separan y dejan de cruzarse, pueden formar especies distintas."],
+          ["Diego", "¿Qué tipo de separación es esa?"],
+          ["Ana", "Si hay una barrera geográfica, hablamos de especiación alopátrica."]
+        ],
+        preguntas: [
+          { p: "¿Qué es la especiación?", o: ["La formación de una nueva especie", "La desaparición de un ecosistema", "El aumento del tamaño corporal"], r: 0, exp: "La especiación ocurre cuando se interrumpe el flujo génico entre poblaciones." },
+          { p: "¿Qué tipo de especiación se debe a una barrera geográfica?", o: ["Alopátrica", "Simpátrica", "Poliploide"], r: 0, exp: "En la especiación alopátrica, un río o una montaña separan a las poblaciones." }
+        ]
+      },
+      {
+        id: "evidencias", titulo: "Evidencias de la evolución",
+        dialogo: [
+          ["Ana", "Los fósiles, la anatomía comparada y el ADN muestran el parentesco entre especies."],
+          ["Diego", "¿Qué son las estructuras homólogas?"],
+          ["Ana", "Órganos con el mismo origen embrionario, aunque cumplan funciones distintas, como el ala de un ave y la mano humana."]
+        ],
+        preguntas: [
+          { p: "¿Qué evidencia muestra el parentesco evolutivo entre especies?", o: ["La anatomía comparada", "El color del pelaje", "La temperatura corporal"], r: 0, exp: "Las estructuras homólogas revelan un ancestro común." },
+          { p: "¿Qué tipo de estructura es el ala de un murciélago frente a la mano humana?", o: ["Homóloga", "Análoga", "Vestigial siempre"], r: 0, exp: "Tienen el mismo origen embrionario, aunque cumplen funciones distintas." }
         ]
       }
     ]
@@ -100,6 +184,30 @@ const CAPITULOS = [
         preguntas: [
           { p: "¿Cuál de estos es un microorganismo?", o: ["Un ratón", "Una bacteria", "Un elefante"], r: 1, exp: "Las bacterias son organismos unicelulares microscópicos." },
           { p: "Los virus, ¿son células?", o: ["Sí, siempre", "No, no tienen estructura celular", "Solo los virus gigantes"], r: 1, exp: "Los virus no tienen estructura celular y necesitan una célula huésped." }
+        ]
+      },
+      {
+        id: "tejidos", titulo: "Tejidos animales",
+        dialogo: [
+          ["Ana", "Un tejido es un conjunto de células con una función común."],
+          ["Diego", "¿Cuántos tipos básicos hay en los animales?"],
+          ["Ana", "Cuatro: epitelial, conectivo, muscular y nervioso."]
+        ],
+        preguntas: [
+          { p: "¿Qué tejido recubre superficies y cavidades del cuerpo?", o: ["Epitelial", "Muscular", "Nervioso"], r: 0, exp: "El tejido epitelial protege y recubre superficies." },
+          { p: "¿Qué tejido transmite impulsos eléctricos?", o: ["Conectivo", "Nervioso", "Epitelial"], r: 1, exp: "Las neuronas forman el tejido nervioso." }
+        ]
+      },
+      {
+        id: "organos-sistemas", titulo: "Órganos y sistemas",
+        dialogo: [
+          ["Ana", "Varios órganos que trabajan juntos forman un sistema."],
+          ["Diego", "¿Me das un ejemplo?"],
+          ["Ana", "El sistema digestivo: boca, esófago, estómago e intestinos."]
+        ],
+        preguntas: [
+          { p: "¿Qué forman varios órganos que trabajan juntos?", o: ["Un sistema", "Una molécula", "Un tejido"], r: 0, exp: "Un sistema agrupa órganos con una función común." },
+          { p: "¿Cuál de estos es un órgano?", o: ["El corazón", "La glucosa", "La queratina"], r: 0, exp: "El corazón está formado por varios tejidos que cumplen una función." }
         ]
       }
     ]
@@ -131,6 +239,30 @@ const CAPITULOS = [
           { p: "¿Dónde se capta la luz dentro del cloroplasto?", o: ["En el estroma", "En los tilacoides", "En la membrana externa"], r: 1, exp: "Los tilacoides contienen los pigmentos fotosintéticos." },
           { p: "¿Dónde ocurre la fase oscura de la fotosíntesis?", o: ["En el estroma", "En el núcleo", "En los ribosomas"], r: 0, exp: "En el estroma se fija el carbono para formar azúcares." }
         ]
+      },
+      {
+        id: "respiracion", titulo: "Respiración celular",
+        dialogo: [
+          ["Ana", "La respiración celular transforma la glucosa en energía utilizable."],
+          ["Diego", "¿Dónde ocurre?"],
+          ["Ana", "La glucólisis ocurre en el citoplasma y el resto en la mitocondria, si hay oxígeno."]
+        ],
+        preguntas: [
+          { p: "¿Qué molécula se oxida durante la respiración celular?", o: ["La glucosa", "El oxígeno", "El agua"], r: 0, exp: "La glucosa se degrada para liberar energía." },
+          { p: "¿Qué gas se consume en la respiración aerobia?", o: ["Oxígeno", "Dióxido de carbono", "Nitrógeno"], r: 0, exp: "El oxígeno es el aceptor final de electrones en la cadena respiratoria." }
+        ]
+      },
+      {
+        id: "heterotrofos", titulo: "Nutrición heterótrofa",
+        dialogo: [
+          ["Ana", "Los animales no fabrican su alimento, por eso son heterótrofos."],
+          ["Diego", "¿Y los hongos?"],
+          ["Ana", "También son heterótrofos. Digieren su alimento fuera del cuerpo y luego absorben los nutrientes."]
+        ],
+        preguntas: [
+          { p: "¿Qué significa heterótrofo?", o: ["Que obtiene su alimento de otros seres vivos", "Que fabrica su propio alimento", "Que vive en el agua"], r: 0, exp: "Los heterótrofos dependen de materia orgánica ya elaborada." },
+          { p: "¿Qué tipo de digestión realizan los hongos?", o: ["Extracelular", "Intracelular solamente", "Ninguna"], r: 0, exp: "Liberan enzimas al medio y después absorben las moléculas simples." }
+        ]
       }
     ]
   },
@@ -147,6 +279,42 @@ const CAPITULOS = [
         preguntas: [
           { p: "¿Qué estructura de la neurona recibe las señales?", o: ["El axón", "Las dendritas", "La terminal axónica"], r: 1, exp: "Las dendritas captan impulsos provenientes de otras neuronas." },
           { p: "¿Qué función cumple la vaina de mielina?", o: ["Acelerar la transmisión del impulso", "Producir ATP", "Almacenar ADN"], r: 0, exp: "La mielina aísla el axón y permite un impulso más rápido." }
+        ]
+      },
+      {
+        id: "sinapsis", titulo: "La sinapsis",
+        dialogo: [
+          ["Ana", "Entre dos neuronas hay un espacio llamado sinapsis."],
+          ["Diego", "¿Cómo pasa el impulso de una a otra?"],
+          ["Ana", "Mediante neurotransmisores que se liberan desde la terminal axónica."]
+        ],
+        preguntas: [
+          { p: "¿Qué espacio separa dos neuronas en una sinapsis?", o: ["Hendidura sináptica", "Vaina de mielina", "Nodo de Ranvier"], r: 0, exp: "La hendidura sináptica es el espacio donde actúan los neurotransmisores." },
+          { p: "¿Qué sustancia transmite el impulso en la sinapsis química?", o: ["Neurotransmisores", "ADN", "Hemoglobina"], r: 0, exp: "Los neurotransmisores se unen a receptores de la neurona siguiente." }
+        ]
+      },
+      {
+        id: "sistema-central", titulo: "Sistema nervioso central",
+        dialogo: [
+          ["Ana", "El sistema nervioso se divide en central y periférico."],
+          ["Diego", "¿Qué forma el sistema central?"],
+          ["Ana", "El encéfalo y la médula espinal."]
+        ],
+        preguntas: [
+          { p: "¿Qué órganos forman el sistema nervioso central?", o: ["Encéfalo y médula espinal", "Nervios craneales y espinales", "Ganglios y nervios"], r: 0, exp: "El sistema central integra la información; los nervios forman el sistema periférico." },
+          { p: "¿Qué parte del encéfalo coordina los movimientos y mantiene el equilibrio?", o: ["Cerebelo", "Bulbo raquídeo", "Hipotálamo"], r: 0, exp: "El cerebelo coordina el movimiento voluntario y ayuda a mantener el equilibrio." }
+        ]
+      },
+      {
+        id: "reflejos", titulo: "Actos reflejos",
+        dialogo: [
+          ["Ana", "Cuando retiras la mano de algo caliente no lo piensas: es un acto reflejo."],
+          ["Diego", "¿Por dónde viaja la orden?"],
+          ["Ana", "Por un arco reflejo que pasa por la médula espinal, sin llegar al cerebro."]
+        ],
+        preguntas: [
+          { p: "¿Qué es un acto reflejo?", o: ["Una respuesta automática e involuntaria", "Una decisión tomada tras pensarlo", "Un movimiento del corazón solamente"], r: 0, exp: "Los reflejos son rápidos y no requieren procesamiento consciente." },
+          { p: "¿Dónde se integra la respuesta de un arco reflejo simple?", o: ["En la médula espinal", "En la corteza cerebral", "En el corazón"], r: 0, exp: "La médula integra la señal y envía la respuesta sin pasar por el cerebro." }
         ]
       }
     ]
@@ -178,6 +346,30 @@ const CAPITULOS = [
           { p: "¿Qué proceso produce gametos con la mitad de cromosomas?", o: ["Mitosis", "Meiosis", "Fagocitosis"], r: 1, exp: "La meiosis reduce a la mitad el número de cromosomas en las células sexuales." },
           { p: "¿Qué fenómeno de la meiosis aumenta la variabilidad genética?", o: ["La recombinación o entrecruzamiento", "La digestión celular", "La respiración anaerobia"], r: 0, exp: "Durante la profase I, los cromosomas homólogos intercambian segmentos de ADN." }
         ]
+      },
+      {
+        id: "ciclo-celular", titulo: "Ciclo celular",
+        dialogo: [
+          ["Ana", "El ciclo celular tiene una fase de crecimiento, una de copia del ADN y otra de división."],
+          ["Diego", "¿Cómo se llama la fase de copia?"],
+          ["Ana", "Interfase, y dentro de ella ocurre la fase S."]
+        ],
+        preguntas: [
+          { p: "¿En qué fase se duplica el ADN?", o: ["Fase S", "Fase G1", "Citocinesis"], r: 0, exp: "Durante la fase S del interfase se replica el material genético." },
+          { p: "¿Qué ocurre en la citocinesis?", o: ["Se divide el citoplasma", "Se duplica el ADN", "Se forman los gametos"], r: 0, exp: "La citocinesis separa el citoplasma y forma dos células." }
+        ]
+      },
+      {
+        id: "fases-mitosis", titulo: "Fases de la mitosis",
+        dialogo: [
+          ["Ana", "La mitosis se divide en profase, metafase, anafase y telofase."],
+          ["Diego", "¿En qué fase se alinean los cromosomas?"],
+          ["Ana", "En la metafase, en el plano central de la célula."]
+        ],
+        preguntas: [
+          { p: "¿En qué fase los cromosomas se alinean en el centro?", o: ["Metafase", "Profase", "Telofase"], r: 0, exp: "En la metafase los cromosomas se ubican en la placa ecuatorial." },
+          { p: "¿En qué fase se separan las cromátidas hermanas?", o: ["Anafase", "Interfase", "Profase"], r: 0, exp: "En la anafase las cromátidas se desplazan hacia polos opuestos." }
+        ]
       }
     ]
   },
@@ -207,6 +399,30 @@ const CAPITULOS = [
           { p: "¿En qué forma entra el carbono a los seres vivos desde el aire?", o: ["Como CO2 captado por las plantas", "Como oxígeno libre", "Como nitrógeno"], r: 0, exp: "Las plantas incorporan el CO2 atmosférico durante la fotosíntesis." },
           { p: "¿Qué proceso devuelve CO2 a la atmósfera?", o: ["Fotosíntesis", "Respiración celular", "Fijación de nitrógeno"], r: 1, exp: "Al respirar, los organismos liberan dióxido de carbono como desecho." }
         ]
+      },
+      {
+        id: "cadenas-trofica", titulo: "Cadenas y redes tróficas",
+        dialogo: [
+          ["Ana", "Una cadena trófica muestra quién se alimenta de quién."],
+          ["Diego", "¿Y si hay muchas cadenas juntas?"],
+          ["Ana", "Forman una red trófica, que representa mejor las relaciones reales."]
+        ],
+        preguntas: [
+          { p: "¿Qué organismos ocupan el primer nivel trófico?", o: ["Productores", "Carnívoros tope", "Descomponedores solamente"], r: 0, exp: "Los productores son autótrofos y comienzan la cadena." },
+          { p: "¿Cómo se llama el conjunto de cadenas tróficas interconectadas?", o: ["Red trófica", "Cadena alimentaria única", "Bioma"], r: 0, exp: "Una red trófica muestra las múltiples relaciones alimentarias del ecosistema." }
+        ]
+      },
+      {
+        id: "ciclo-nitrogeno", titulo: "Ciclo del nitrógeno",
+        dialogo: [
+          ["Ana", "El nitrógeno es esencial para las proteínas, pero en el aire abunda como gas."],
+          ["Diego", "¿Y cómo lo aprovechan las plantas?"],
+          ["Ana", "Las bacterias fijadoras lo convierten en formas que las raíces pueden absorber."]
+        ],
+        preguntas: [
+          { p: "¿Qué grupo de microorganismos fija el nitrógeno atmosférico?", o: ["Bacterias fijadoras de nitrógeno", "Hongos micorrícicos solamente", "Virus"], r: 0, exp: "Algunas bacterias, como las del género Rhizobium, convierten el N2 en amonio." },
+          { p: "¿Qué gas forma la mayor parte del aire?", o: ["Nitrógeno", "Oxígeno", "Dióxido de carbono"], r: 0, exp: "El nitrógeno constituye alrededor del 78% de la atmósfera." }
+        ]
       }
     ]
   },
@@ -235,6 +451,30 @@ const CAPITULOS = [
         preguntas: [
           { p: "¿Cuál es la categoría taxonómica más específica?", o: ["Género", "Especie", "Familia"], r: 1, exp: "La especie es el nivel más fino de la clasificación." },
           { p: "¿Cómo se llama el sistema que da a cada especie un nombre de dos partes en latín?", o: ["Nomenclatura binomial", "Notación decimal", "Sistema ternario"], r: 0, exp: "Carl Linneo propuso la nomenclatura binomial, con género y especie." }
+        ]
+      },
+      {
+        id: "reinos", titulo: "Los reinos de Eukarya",
+        dialogo: [
+          ["Ana", "Dentro de Eukarya se distinguen reinos como animales, plantas, hongos y protistas."],
+          ["Diego", "¿Qué características tienen los hongos?"],
+          ["Ana", "Son heterótrofos, tienen pared de quitina y absorben el alimento."]
+        ],
+        preguntas: [
+          { p: "¿De qué está formada la pared celular de los hongos?", o: ["Quitina", "Celulosa", "Peptidoglicano"], r: 0, exp: "La quitina es el polisacárido característico de la pared fúngica." },
+          { p: "¿Qué reino agrupa a los organismos pluricelulares fotosintéticos con pared de celulosa?", o: ["Plantas", "Animales", "Protistas"], r: 0, exp: "Las plantas fotosintetizan y tienen pared celular de celulosa." }
+        ]
+      },
+      {
+        id: "claves", titulo: "Claves dicotómicas",
+        dialogo: [
+          ["Ana", "Una clave dicotómica identifica un organismo con preguntas de dos opciones."],
+          ["Diego", "¿Cómo se usa?"],
+          ["Ana", "Eliges una opción, y cada respuesta te lleva a otra pregunta hasta llegar al nombre."]
+        ],
+        preguntas: [
+          { p: "¿Cuántas opciones ofrece cada paso de una clave dicotómica?", o: ["Dos", "Tres", "Cinco"], r: 0, exp: "Dicotómica significa que cada paso presenta dos alternativas." },
+          { p: "¿Qué se obtiene al final de la clave?", o: ["La identificación del organismo", "El peso del organismo", "La edad del organismo"], r: 0, exp: "La clave conduce al nombre del grupo al que pertenece el organismo." }
         ]
       }
     ]
