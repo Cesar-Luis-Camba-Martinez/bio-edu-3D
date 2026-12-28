@@ -270,7 +270,72 @@ function mostrar(...nodos) {
   window.scrollTo(0, 0);
 }
 
+// Inicio de sesión con Google (Google Identity Services)
+// Reemplaza el valor por tu Client ID de Google Cloud Console
+const GOOGLE_CLIENT_ID = "TU_CLIENT_ID.apps.googleusercontent.com";
+const CLAVE_USUARIO = "usuario";
+
+function usuarioActual() {
+  try { return JSON.parse(localStorage.getItem(CLAVE_USUARIO)); }
+  catch { return null; }
+}
+
+function decodificarToken(token) {
+  const base64 = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+  const bytes = atob(base64).split("").map(c => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2));
+  return JSON.parse(decodeURIComponent(bytes.join("")));
+}
+
+function esperarGoogle(cb) {
+  if (window.google?.accounts?.id) cb();
+  else setTimeout(() => esperarGoogle(cb), 200);
+}
+
+function alIniciarSesion(respuesta) {
+  const datos = decodificarToken(respuesta.credential);
+  localStorage.setItem(CLAVE_USUARIO, JSON.stringify({
+    nombre: datos.name,
+    correo: datos.email,
+    foto: datos.picture
+  }));
+  inicio();
+}
+
+function cerrarSesion() {
+  localStorage.removeItem(CLAVE_USUARIO);
+  if (window.google?.accounts?.id) google.accounts.id.disableAutoSelect();
+  inicio();
+}
+
+function mostrarLogin() {
+  const contenedor = crear("div", "login-boton");
+  mostrar(
+    crear("div", "res-personaje", "📚"),
+    crear("h2", "res-titulo", "Bienvenido"),
+    crear("p", "login-aviso", "Inicia sesión para guardar tu progreso."),
+    contenedor
+  );
+  esperarGoogle(() => {
+    google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: alIniciarSesion });
+    google.accounts.id.renderButton(contenedor, { theme: "outline", size: "large", text: "signin_with", shape: "pill" });
+  });
+}
+
+function crearSesion() {
+  const u = usuarioActual();
+  const bloque = crear("div", "sesion");
+  const foto = document.createElement("img");
+  foto.src = u.foto;
+  foto.alt = "";
+  foto.className = "sesion-foto";
+  const salir = crear("button", "sesion-salir", "Cerrar sesión");
+  salir.onclick = cerrarSesion;
+  bloque.append(foto, crear("span", "sesion-nombre", u.nombre), salir);
+  return bloque;
+}
+
 function inicio() {
+  if (!usuarioActual()) return mostrarLogin();
   pintarXP();
   const grid = crear("div", "grid");
   CAPITULOS.forEach(c => {
@@ -286,6 +351,8 @@ function inicio() {
     grid.append(b);
   });
   mostrar(crear("h2", "titulo", "Elige tu tema favorito"), grid);
+  app.append(crearPotenciadores());
+  app.append(crearSesion());
 }
 
 function ruta(c) {
@@ -384,6 +451,7 @@ function terminar() {
     estado.hechas.push(lec.id);
     ganado += 20;
   }
+  if (x2Activo()) ganado *= 2;
   estado.xp += ganado;
   guardar();
   pintarXP();
@@ -401,6 +469,43 @@ function terminar() {
     crear("p", "", `Aciertos: ${aciertos}/${total} · XP ganado: +${ganado}`),
     boton
   );
+}
+
+// Potenciador: Multiplicador x2 durante 10 minutos
+const DURACION_X2 = 10 * 60 * 1000;
+
+function x2Activo() {
+  return (estado.x2Hasta || 0) > Date.now();
+}
+
+function activarX2() {
+  estado.x2Hasta = Date.now() + DURACION_X2;
+  guardar();
+  inicio();
+}
+
+function crearPotenciadores() {
+  const seccion = crear("section", "potenciadores");
+  seccion.append(crear("h2", "pot-titulo", "Potenciadores"));
+
+  const activo = x2Activo();
+  const minutosRestantes = activo ? Math.ceil((estado.x2Hasta - Date.now()) / 60000) : 10;
+
+  const tarjeta = crear("div", "pot-tarjeta");
+  const info = crear("div", "pot-info");
+  info.append(
+    crear("strong", "pot-nombre", "Multiplicador x2"),
+    crear("p", "pot-desc", "Gana el doble de EXP en tus lecciones."),
+    crear("span", "pot-tiempo", activo ? `${minutosRestantes} MINUTOS RESTANTES` : "10 MINUTOS")
+  );
+
+  const boton = crear("button", "pot-boton", activo ? "ACTIVO" : "ACTIVAR");
+  boton.disabled = activo;
+  boton.onclick = activarX2;
+
+  tarjeta.append(crear("span", "pot-icono", "🧪"), info, boton);
+  seccion.append(tarjeta);
+  return seccion;
 }
 
 // Pantalla de resultado (estilo "lección completada") con los datos reales del quiz
