@@ -52,14 +52,15 @@ ninja clean        # borra build/, el catálogo y las preguntas generadas
 proyecto/
 ├── index.html                      Página principal: curso y visor de la célula animal, la célula vegetal, el ADN y la mitocondria
 ├── script.js                       Lógica del curso: capítulos, lecciones, quiz, XP y visor de la célula
-├── visor.js                        Construcción de los modelos 3D con Three.js
 ├── style.css                       Estilos compartidos
 ├── celula_animal.glb               Modelo 3D de la célula animal
+├── celula_vegetak.glb              Modelo 3D de la célula vegetal
 ├── ADN.glb                         Modelo 3D de la doble hélice del ADN
 ├── mitocondrias.glb                Modelo 3D de las mitocondrias
-├── poster.webp                       Imagen de carga de los modelos
-├── poster-1.webp                     Imagen de carga de los modelos
-├── poster-2.webp                     Imagen de carga de los modelos
+├── poster.webp                     Imagen de carga de los modelos
+├── poster-1.webp                   Imagen de carga de los modelos
+├── poster-mitocondria.webp         Imagen de carga de los modelos
+├── poster-celula-vegetal.webp      Imagen de carga de los modelos
 ├── build.ninja                     Automatiza compilación, generación, validación y preguntas
 ├── nim/preguntas.nim               Genera preguntas de práctica desde el catálogo
 ├── recorrido.mermaid               Diagrama del recorrido del estudiante
