@@ -18,10 +18,10 @@ body {
 .barra {
   display: flex; justify-content: space-between; align-items: center;
   padding: 14px 18px; background: #fff; border-bottom: 2px solid var(--gris);
-  position: sticky; top: 0;
+  position: sticky; top: 0; z-index: 30;
 }
 .marca { font-weight: 800; font-size: 1.2rem; }
-.xp { font-weight: 700; color: #e08a00; }
+.xp { font-weight: 700; color: #e08a00; cursor: pointer; }
 main { max-width: 520px; margin: 0 auto; padding: 16px; }
 .titulo { text-align: center; margin: 12px 0 18px; }
 
@@ -32,8 +32,10 @@ main { max-width: 520px; margin: 0 auto; padding: 16px; }
   display: flex; flex-direction: column; align-items: center; gap: 6px; font: inherit;
 }
 .tarjeta:hover { border-color: var(--c); }
-.icono { font-size: 2.2rem; background: var(--c); width: 64px; height: 64px;
-  border-radius: 50%; display: grid; place-items: center; }
+.icono {
+  font-size: 2.2rem; background: var(--c); width: 64px; height: 64px;
+  border-radius: 50%; display: grid; place-items: center;
+}
 .nombre { font-weight: 700; text-align: center; }
 .prog { font-size: .85rem; color: #6b7280; }
 
@@ -82,6 +84,7 @@ h3 { font-size: 1.15rem; }
   background: var(--verde); color: #fff; font: inherit; font-weight: 800; font-size: 1rem;
   border-bottom: 5px solid #46a302; cursor: pointer;
 }
+.principal:disabled { background: var(--gris); border-bottom-color: #b9c0cc; cursor: not-allowed; }
 .estrellas { font-size: 2rem; text-align: center; color: #f5b400; letter-spacing: 6px; }
 
 /* Punto blanco sobre el modelo 3D */
@@ -108,7 +111,7 @@ h3 { font-size: 1.15rem; }
   pointer-events: none;
 }
 
-/* Tarjeta con el nombre de las partes de la célula, el ADN y la mitocondria*/
+/* Tarjeta con el nombre de las partes de la célula, el ADN y la mitocondria */
 .HotspotAnnotation {
   background: #ffffff;
   border-radius: 6px;
@@ -125,24 +128,14 @@ h3 { font-size: 1.15rem; }
   white-space: nowrap;
 }
 
-/* Ocultar el texto cuando el punto está detrás de las partes de la célula, el ADN y la mitocondria.*/
 .Hotspot:not([data-visible]) > * {
   opacity: 0;
   pointer-events: none;
 }
 
-/* Ajuste automático para pantallas de celular */
 @media (max-width: 600px) {
-  .Hotspot {
-    height: 12px;
-    width: 12px;
-    padding: 3px;
-  }
-  .HotspotAnnotation {
-    font-size: 8px;
-    padding: 2px 5px;
-    left: calc(100% + 4px);
-  }
+  .Hotspot { height: 12px; width: 12px; padding: 3px; }
+  .HotspotAnnotation { font-size: 8px; padding: 2px 5px; left: calc(100% + 4px); }
 }
 
 /* Barra de progreso del modelo 3D */
@@ -173,13 +166,9 @@ h3 { font-size: 1.15rem; }
   transition: width 0.2s ease;
 }
 
-/* Pie de página */
-.footer-credits {
-  color: #8493a8;
-  text-align: center;
-}
+.footer-credits { color: #8493a8; text-align: center; }
 
-/* Pantalla de resultado (estilo "lección completada") */
+/* Pantalla de resultado */
 .res-personaje { font-size: 7rem; line-height: 1; text-align: center; margin: 8px 0; }
 .res-titulo { color: #ffc800; font-size: 1.8rem; font-weight: 800; text-align: center; margin: 12px 0 6px; }
 .res-subtitulo { color: #6b7280; font-size: 1.05rem; text-align: center; margin: 0 0 12px; }
@@ -210,10 +199,10 @@ h3 { font-size: 1.15rem; }
   .res-stat-valor { font-size: 1.1rem; }
 }
 
-/* ---- Racha diaria ---- */
-.racha { font-weight: 700; color: #ff7a00; margin-left: 12px; white-space: nowrap; }
+/* Racha diaria */
+.racha { font-weight: 700; color: #ff7a00; margin-left: 12px; white-space: nowrap; cursor: pointer; }
 
-/* ---- Logros (medallas) ---- */
+/* Logros */
 .logros { margin-top: 28px; }
 .logros-titulo { text-align: center; margin: 0 0 12px; }
 .logros-lista { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
@@ -231,7 +220,7 @@ h3 { font-size: 1.15rem; }
   .logros-lista { grid-template-columns: 1fr; }
 }
 
-/* ---- Pantalla de días de racha ---- */
+/* Pantalla de días de racha */
 .racha-cabecera { display: flex; justify-content: space-between; align-items: center; margin: 8px 0 20px; }
 .racha-numero { font-size: 3.6rem; font-weight: 800; color: #ff7a00; line-height: 1; }
 .racha-texto { font-size: 1.3rem; font-weight: 800; color: #ff7a00; }
@@ -251,9 +240,8 @@ h3 { font-size: 1.15rem; }
 .dia.vacio { background: none; }
 .dia.practicado { background: var(--azul); color: #fff; }
 .dia.hoy { outline: 2px solid #ff7a00; outline-offset: 1px; }
-.racha { cursor: pointer; }
 
-/* ---- Modo pantalla completa (días de racha y resultado del quiz) ---- */
+/* Modo pantalla completa */
 #app.completa {
   position: fixed; inset: 0; z-index: 100;
   max-width: none; width: 100%; height: 100vh;
@@ -263,16 +251,8 @@ h3 { font-size: 1.15rem; }
 #app.completa > * { max-width: 560px; margin-left: auto; margin-right: auto; }
 #app.completa .res-stats { max-width: 560px; }
 
-/* ---- Repaso de errores ---- */
-.principal:disabled { background: var(--gris); border-bottom-color: #b9c0cc; cursor: not-allowed; }
-
-/* ---- Indicador de XP clicable ---- */
-#xp { cursor: pointer; }
-
-/* ---- Pantalla de niveles (avance por nivel, estilo Duolingo) ---- */
-.niv-resumen {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 8px 0 20px;
-}
+/* Pantalla de niveles */
+.niv-resumen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 8px 0 20px; }
 .niv-stat {
   background: #fff; border: 2px solid var(--gris); border-bottom: 5px solid var(--gris);
   border-radius: var(--radio); padding: 10px 4px; display: flex; flex-direction: column;
