@@ -614,9 +614,8 @@ function crearBotonRepaso() {
   return b;
 }
 
-// ---- Niveles: cada nivel equivale a XP_POR_NIVEL puntos; el máximo es NIVEL_MAX ----
+// ---- Niveles: cada nivel equivale a XP_POR_NIVEL puntos; no hay nivel máximo ----
 const XP_POR_NIVEL = 100;
-const NIVEL_MAX = 10;
 
 const CLAVE = "bioquest_1bgu";
 let estado = cargar();
@@ -627,8 +626,9 @@ const app = document.getElementById("app");
 const xpEl = document.getElementById("xp");
 
 function cargar() {
-  try { return JSON.parse(localStorage.getItem(CLAVE)) || { xp: 0, hechas: [] }; }
-  catch { return { xp: 0, hechas: [] }; }
+  const base = { xp: 0, hechas: [] };
+  try { return { ...base, ...JSON.parse(localStorage.getItem(CLAVE)) }; }
+  catch { return base; }
 }
 function guardar() {
   try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch {}
@@ -669,7 +669,7 @@ function crear(tag, clase, texto) {
   return n;
 }
 function nivelActual() {
-  return Math.min(Math.floor(estado.xp / XP_POR_NIVEL) + 1, NIVEL_MAX);
+  return Math.floor(estado.xp / XP_POR_NIVEL) + 1;
 }
 function pintarXP() {
   xpEl.textContent = `⭐ ${estado.xp} XP · Nivel ${nivelActual()}`;
@@ -708,7 +708,8 @@ function mostrarNiveles() {
   );
 
   const lista = crear("div", "niv-lista");
-  for (let n = 1; n <= NIVEL_MAX; n++) {
+  const nivelesMostrados = Math.max(10, nivel + 1);
+  for (let n = 1; n <= nivelesMostrados; n++) {
     const inicioNivel = (n - 1) * XP_POR_NIVEL;
     const finNivel = n * XP_POR_NIVEL;
     let estadoNivel, texto, pct;
@@ -744,6 +745,29 @@ function mostrarNiveles() {
   app.classList.add("completa");
 }
 
+function crearAvanceNivel() {
+  const nivel = nivelActual();
+  const enNivel = estado.xp - (nivel - 1) * XP_POR_NIVEL;
+  const pct = Math.round((enNivel / XP_POR_NIVEL) * 100);
+
+  const fila = crear("div", "niv-fila actual");
+  fila.style.cursor = "pointer";
+  fila.onclick = mostrarNiveles;
+
+  const info = crear("div", "niv-info");
+  const barra = crear("div", "niv-barra");
+  const relleno = crear("div", "niv-relleno");
+  relleno.style.width = `${pct}%`;
+  barra.append(relleno);
+  info.append(
+    crear("span", "niv-nombre", `Nivel ${nivel}`),
+    barra,
+    crear("span", "niv-texto", `${enNivel} / ${XP_POR_NIVEL} XP · Faltan ${XP_POR_NIVEL - enNivel} XP`)
+  );
+  fila.append(crear("div", "niv-circulo", String(nivel)), info);
+  return fila;
+}
+
 function inicio() {
   pintarXP();
   pintarRacha();
@@ -761,7 +785,7 @@ function inicio() {
     b.onclick = () => ruta(c);
     grid.append(b);
   });
-  mostrar(crear("h2", "titulo", "Elige tu tema favorito"), grid, crearRepaso(), crearLogros());
+  mostrar(crear("h2", "titulo", "Elige tu tema favorito"), crearAvanceNivel(), grid, crearRepaso(), crearLogros());
 }
 
 function ruta(c) {
@@ -906,7 +930,7 @@ function mostrarResultado({ total, aciertos, ganado, aprobada, tiempoSeg }) {
   };
   const stats = crear("div", "res-stats");
   stats.append(
-    tarjeta("res-amarillo", "EXP ganada", "⚡", `+${ganado}`),
+    tarjeta("res-amarillo", "Exponentes ganados", "⚡", `+${ganado}`),
     tarjeta("res-verde", "Aciertos", "🎯", `${porcentaje} %`),
     tarjeta("res-azul", "Tiempo", "⏱️", `${minutos}:${segundos}`)
   );
