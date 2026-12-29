@@ -64,7 +64,6 @@ proyecto/
 ├── build.ninja                     Automatiza compilación, generación, validación y preguntas
 ├── nim/preguntas.nim               Genera preguntas de práctica desde el catálogo
 ├── recorrido.mermaid               Diagrama del recorrido del estudiante
-└── modulos/                        Salida generada (catalogo.json, preguntas.txt)
 ```
 
 ## Diagrama del recorrido
