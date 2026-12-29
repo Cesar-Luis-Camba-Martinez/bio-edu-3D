@@ -896,15 +896,7 @@ function terminar() {
   const tiempoSeg = Math.round((Date.now() - inicioQuiz) / 1000);
   return mostrarResultado({ total, aciertos, ganado, aprobada, tiempoSeg });
 
-  // Bloque anterior del resumen (ya no se ejecuta; se conserva por no borrar líneas)
-  const estrellas = aciertos === total ? 3 : aprobada ? 2 : aciertos > 0 ? 1 : 0;
-  const boton = crear("button", "principal", aprobada ? "Volver a la ruta" : "Reintentar");
-  boton.onclick = aprobada ? () => ruta(cap) : iniciarQuiz;
-  mostrar(
-    crear("h2", "titulo", aprobada ? "¡Lección superada!" : "Sigue practicando"),
-    crear("p", "estrellas", "★".repeat(estrellas) + "☆".repeat(3 - estrellas)),
-    crear("p", "", `Aciertos: ${aciertos}/${total} · XP ganado: +${ganado}`),
-    boton
+  
   );
 }
 
