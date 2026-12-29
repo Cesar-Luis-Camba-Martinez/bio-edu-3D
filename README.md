@@ -62,8 +62,6 @@ proyecto/
 ├── poster-1.webp                     Imagen de carga de los modelos
 ├── poster-2.webp                     Imagen de carga de los modelos
 ├── build.ninja                     Automatiza compilación, generación, validación y preguntas
-├── java/src/bio/CatalogoModelos.java   Genera modulos/catalogo.json
-├── scala/src/bio/ValidadorCatalogo.scala Comprueba que el catálogo tenga todos los módulos y partes
 ├── nim/preguntas.nim               Genera preguntas de práctica desde el catálogo
 ├── recorrido.mermaid               Diagrama del recorrido del estudiante
 └── modulos/                        Salida generada (catalogo.json, preguntas.txt)
