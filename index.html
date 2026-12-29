@@ -126,6 +126,7 @@
 
   <nav class="tabs" role="tablist">
     <button class="tab" role="tab" aria-selected="true" data-vista="celula">Célula animal</button>
+    <button class="tab" role="tab" aria-selected="false" data-vista="celula vegetal">Célula vegetal</button>
     <button class="tab" role="tab" aria-selected="false" data-vista="adn">Doble hélice del ADN</button>
     <button class="tab" role="tab" aria-selected="false" data-vista="mito">Mitocondria</button>
   </nav>
@@ -162,6 +163,47 @@
     </model-viewer>
     <div id="info-panel" class="info-panel" hidden></div>
     <button id="reset-view" class="reset-button" type="button">Restablecer vista</button>
+  </section>
+
+  <section class="visor" id="vista-celula-vegetal" hidden>
+    <h2>Modelo 3D: Célula vegetal</h2>
+    <model-viewer src="celula_vegetal.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls tone-mapping="neutral" poster="poster.webp" shadow-intensity="1">
+      <button class="Hotspot" slot="hotspot-1" data-position="0.4678439473985372m 0.5226252816896462m -1.2574646580315898m" data-normal="0.2906043361630679m -0.8953922290760846m 0.3373749781969362m" data-visibility-attribute="visible" data-description="Es una capa externa gruesa, dura y resistente que rodea la membrana de las células vegetales. De esta manera, ayuda a dar soporte y protección a las células, impidiendo que se revienten cuando absorben demasiada agua.">
+        <div class="HotspotAnnotation">1. Pared celular</div>
+      </button>
+      <button class="Hotspot" slot="hotspot-2" data-position="0.5985604666094739m 2.0526653475291177m -1.3882421431029446m" data-normal="0.010348911735117514m 0.3282618883000845m 0.94453005919111m" data-visibility-attribute="visible" data-description="Es un orgánulo que se encuentra rodeado de una estructura doble llamada envoltura nuclear. En él se encuentra contenida la información genética o ADN.">
+        <div class="HotspotAnnotation">2. Núcleo</div>
+      </button>
+      <button class="Hotspot" slot="hotspot-3" data-position="-0.3673191251002538m 1.8762471322996501m -1.4023539886996719m" data-normal="0.9917430585321437m -0.1222433195343535m 0.038759214162971956m" data-visibility-attribute="visible" data-description="Son organelos característicos de las células vegetales y se clasifican en cloroplastos, leucoplastos y cromoplastos.">
+        <div class="HotspotAnnotation">3. Plastidios (Cloroplasto, leucoplasto, cromoplasto )</div>
+      </button>
+      <button class="Hotspot" slot="hotspot-4" data-position="1.2347804835209297m 1.5102831807152959m -1.2636424932630703m" data-normal="0.15642948653341185m -0.9242570457874512m 0.34825095700535663m" data-visibility-attribute="visible" data-description="Realizan la función de síntesis de proteínas, a partir del la información genética.">
+        <div class="HotspotAnnotation">4. Ribosomas</div>
+      </button>
+      <button class="Hotspot" slot="hotspot-5" data-position="0.560664642742142m 1.298802877991359m -1.1345817219234964m" data-normal="-0.1867798193789394m 0.42834622997233207m 0.8840999979308116m" data-visibility-attribute="visible" data-description="El contenido de este orgánulo es de agua o azúcares entre otros componentes implicados en la defensa de la planta. La vacuola se encarga de mantener la forma y tamaño a la célula, así como de almacenar sustancias.">
+        <div class="HotspotAnnotation">5. Vacuola</div>
+      </button>
+      <button class="Hotspot" slot="hotspot-6" data-position="0.5546283072953035m 0.9811644317055932m -1.068714566669302m" data-normal="-0.002458098652723544m 0.3586999663555699m 0.9334496729270018m" data-visibility-attribute="visible" data-description="Compuesta por el citosol que es la parte acuosa y los orgánulos (menos el núcleo) que engloban el contenido celular.">
+        <div class="HotspotAnnotation">6. Citoplasma</div>
+      </button>
+      <button class="Hotspot" slot="hotspot-7" data-position="0.9205100281097292m 1.1937223310679501m -1.132504801732988m" data-normal="-0.0022857714728405473m 0.35961540214867943m 0.9330978179088286m" data-visibility-attribute="visible" data-description="Es en este orgánulo donde se produce la respiración, donde, a partir del metabolismo de los azúcares, se obtiene energía.">
+        <div class="HotspotAnnotation">7. Mitocondrias</div>
+      </button>
+      <button class="Hotspot" slot="hotspot-8" data-position="-0.5763666107664409m 0.7302015936309217m -0.9425726626806564m" data-normal="6.745704600316119e-7m 0.3525928381537463m 0.9357768379705875m" data-visibility-attribute="visible" data-description="La membrana plasmática se encuentra en todas las células de los seres vivos. Ella determina los límites de la célula y la separación del espacio exterior del interior celular. Además, permite el paso y salida de compuestos específicos, según las necesidades de la célula.">
+        <div class="HotspotAnnotation">8. Membrana plasmática o celular</div>
+      </button>
+      <button class="Hotspot" slot="hotspot-9" data-position="0.7232127112735904m 1.6066420850998124m -1.2719503823226463m" data-normal="0.002741616231764778m -0.9357737447237683m 0.3525903887318736m" data-visibility-attribute="visible" data-description="Es un orgánulo que se encuentra en contacto con el núcleo y está formado por unas membranas formando sacos aplanados. Existen dos partes bien diferenciadas; la parte del Retículo Endoplasmático rugoso y el Retículo Endoplasmático liso.>
+        <div class="HotspotAnnotation">9. Retículo endoplasmático</div>
+      </button>
+      <button class="Hotspot" slot="hotspot-10" data-position="0.036312848866018044m 1.0221601226252248m -1.0643651552295152m" data-normal="0.29657402574853214m -0.8948480550423035m 0.33360276623300883m" data-visibility-attribute="visible" data-description="Es una estructura formada por unos sacos de membrana aplanadas junto con una red de túbulos y vesículas. En él se produce la síntesis y secreción de polisacáridos complejos.">
+        <div class="HotspotAnnotation">10. Aparato de Golgi</div>
+      </button>
+     <div class="progress-bar hide" slot="progress-bar">
+        <div class="update-bar"></div>
+     </div>
+     <button slot="ar-button" id="ar-button">
+        View in your space
+     </button>
   </section>
 
   <section class="visor" id="vista-adn" hidden>
@@ -227,10 +269,11 @@
   <script>
     const vistas = {
       celula: document.getElementById("vista-celula"),
+      celula vegetal: document.getElementById("vista-celula-vegetal"),
       adn: document.getElementById("vista-adn"),
       mito: document.getElementById("vista-mito")
     };
-    const paneles = ["info-panel", "info-adn", "info-mito"].map(id => document.getElementById(id));
+    const paneles = ["info-panel", "info-celula", "info-adn", "info-mito"].map(id => document.getElementById(id));
 
     document.querySelectorAll(".tab").forEach(tab => {
       tab.addEventListener("click", () => {
