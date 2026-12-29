@@ -126,7 +126,7 @@
 
   <nav class="tabs" role="tablist">
     <button class="tab" role="tab" aria-selected="true" data-vista="celula">Célula animal</button>
-    <button class="tab" role="tab" aria-selected="false" data-vista="celula vegetal">Célula vegetal</button>
+    <button class="tab" role="tab" aria-selected="false" data-vista="celula-vegetal">Célula vegetal</button>
     <button class="tab" role="tab" aria-selected="false" data-vista="adn">Doble hélice del ADN</button>
     <button class="tab" role="tab" aria-selected="false" data-vista="mito">Mitocondria</button>
   </nav>
@@ -192,7 +192,7 @@
       <button class="Hotspot" slot="hotspot-8" data-position="-0.5763666107664409m 0.7302015936309217m -0.9425726626806564m" data-normal="6.745704600316119e-7m 0.3525928381537463m 0.9357768379705875m" data-visibility-attribute="visible" data-description="La membrana plasmática se encuentra en todas las células de los seres vivos. Ella determina los límites de la célula y la separación del espacio exterior del interior celular. Además, permite el paso y salida de compuestos específicos, según las necesidades de la célula.">
         <div class="HotspotAnnotation">8. Membrana plasmática o celular</div>
       </button>
-      <button class="Hotspot" slot="hotspot-9" data-position="0.7232127112735904m 1.6066420850998124m -1.2719503823226463m" data-normal="0.002741616231764778m -0.9357737447237683m 0.3525903887318736m" data-visibility-attribute="visible" data-description="Es un orgánulo que se encuentra en contacto con el núcleo y está formado por unas membranas formando sacos aplanados. Existen dos partes bien diferenciadas; la parte del Retículo Endoplasmático rugoso y el Retículo Endoplasmático liso.>
+      <button class="Hotspot" slot="hotspot-9" data-position="0.7232127112735904m 1.6066420850998124m -1.2719503823226463m" data-normal="0.002741616231764778m -0.9357737447237683m 0.3525903887318736m" data-visibility-attribute="visible" data-description="Es un orgánulo que se encuentra en contacto con el núcleo y está formado por unas membranas formando sacos aplanados. Existen dos partes bien diferenciadas; la parte del Retículo Endoplasmático rugoso y el Retículo Endoplasmático liso.">
         <div class="HotspotAnnotation">9. Retículo endoplasmático</div>
       </button>
       <button class="Hotspot" slot="hotspot-10" data-position="0.036312848866018044m 1.0221601226252248m -1.0643651552295152m" data-normal="0.29657402574853214m -0.8948480550423035m 0.33360276623300883m" data-visibility-attribute="visible" data-description="Es una estructura formada por unos sacos de membrana aplanadas junto con una red de túbulos y vesículas. En él se produce la síntesis y secreción de polisacáridos complejos.">
@@ -204,6 +204,9 @@
      <button slot="ar-button" id="ar-button">
         Ver en tu espacio
      </button>
+     </model-viewer>
+     <div id="info-celula" class="info-panel" hidden></div>
+     <button id="reset-celula" class="reset-button" type="button">Restablecer vista</button>
   </section>
 
   <section class="visor" id="vista-adn" hidden>
