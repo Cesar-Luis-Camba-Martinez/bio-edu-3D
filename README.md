@@ -50,8 +50,7 @@ ninja clean        # borra build/, el catálogo y las preguntas generadas
 
 ```
 proyecto/
-├── index.html                      Página principal: curso y visor de la célula y el ADN
-├── visor.html                      Página de los módulos 3D con Three.js
+├── index.html                      Página principal: curso y visor de la célula animal, la célula vegetal, el ADN y la mitocondria
 ├── script.js                       Lógica del curso: capítulos, lecciones, quiz, XP y visor de la célula
 ├── visor.js                        Construcción de los modelos 3D con Three.js
 ├── style.css                       Estilos compartidos
