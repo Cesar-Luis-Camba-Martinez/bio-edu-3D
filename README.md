@@ -78,5 +78,5 @@ El archivo `recorrido.mermaid` describe el flujo: elegir capítulo, desbloquear 
 
 ## Créditos
 
-Modelos 3D de la célula, el ADN y la mitocondria de: elaboración propia.
+Modelos 3D de la célula animal, célula vegetal, el ADN y la mitocondria de: elaboración propia.
 Autor: César Luis Camba Martínez.
