@@ -627,7 +627,7 @@ function nivelActual() {
 }
 
 function normalizarEstado(raw) {
-  const base = { xp: 0, hechas: [], repaso: {}, dias: [], racha: 0, ultimoDia: null, logros: {}, quizPerfecto: false, segundosPractica: 0, practicas: 0, fuerza: {}, xpDia: {}, protectores: 0, protegidos: [], protegidosUsados: 0 };
+  const base = { xp: 0, hechas: [], repaso: {}, dias: [], racha: 0, ultimoDia: null, logros: {}, insignias: {}, quizPerfecto: false, segundosPractica: 0, practicas: 0, fuerza: {}, xpDia: {}, protectores: 0, protegidos: [], protegidosUsados: 0 };
   const s = { ...base, ...(raw && typeof raw === "object" ? raw : {}) };
 
   const mapaLecciones = new Map(todasLasLecciones().map(l => [l.id, l]));
@@ -673,6 +673,13 @@ function normalizarEstado(raw) {
     }
   }
   s.logros = logrosLimpios;
+  const insigniasLimpias = {};
+  if (s.insignias && typeof s.insignias === "object" && !Array.isArray(s.insignias)) {
+    for (const [id, f] of Object.entries(s.insignias)) {
+      if (CAPITULOS.some(c => c.id === id)) insigniasLimpias[id] = fechaValida(f);
+    }
+  }
+  s.insignias = insigniasLimpias;
   s.practicas = Math.max(0, Math.floor(Number(s.practicas) || 0));
   s.protectores = Math.min(MAX_PROTECTORES, Math.max(0, Math.floor(Number(s.protectores) || 0)));
   s.protegidosUsados = Math.max(0, Math.floor(Number(s.protegidosUsados) || 0));
@@ -864,9 +871,34 @@ function textoObtenido(id) {
   const iso = estado.logros[id];
   return iso ? `Obtenido el ${fechaBonita(iso)}` : "Obtenido (fecha no registrada)";
 }
-function revisarLogros() {
+const insigniaGanada = id => Object.hasOwn(estado.insignias, id);
+function revisarInsignias() {
   const hoy = fechaLocal(new Date());
   let cambio = false;
+  CAPITULOS.forEach(c => {
+    if (!insigniaGanada(c.id) && capituloCompleto(c)) {
+      estado.insignias[c.id] = hoy;
+      cambio = true;
+    }
+  });
+  return cambio;
+}
+function crearInsigniaCapitulo(c) {
+  const ganada = insigniaGanada(c.id);
+  const texto = ganada
+    ? `Obtenida el ${fechaBonita(estado.insignias[c.id])}`
+    : "Completa todas las lecciones para obtenerla";
+  const bloque = crear("div", ganada ? "logro ganado insignia-capitulo" : "logro bloqueado insignia-capitulo");
+  bloque.append(
+    crear("span", "logro-icono", ganada ? "🏅" : "🔒"),
+    crear("span", "logro-nombre", `Insignia de ${c.titulo}`),
+    crear("span", "logro-desc", texto)
+  );
+  return bloque;
+}
+function revisarLogros() {
+  const hoy = fechaLocal(new Date());
+  let cambio = revisarInsignias();
   LOGROS.forEach(l => {
     if (!logroGanado(l.id) && l.cumple()) {
       estado.logros[l.id] = hoy;
@@ -1191,6 +1223,7 @@ function inicio() {
       crear("span", "nombre", c.titulo),
       crear("span", "prog", validacion.ok ? `${hechas}/${c.lecciones.length} lecciones` : `Completa «${validacion.anterior.titulo}»`)
     );
+    if (insigniaGanada(c.id)) b.append(crear("span", "insignia-tarjeta", "🏅"));
     b.onclick = () => (validacion.ok ? ruta(c) : mostrarBloqueoCapitulo(c, validacion.anterior));
     grid.append(b);
   });
@@ -1217,7 +1250,7 @@ function ruta(c) {
     camino.append(crear("p", "nodo-titulo", `${l.titulo} (${l.preguntas.length} preg.)`), nodo);
     if (hecha) camino.append(crearFuerza(l));
   });
-  mostrar(volver, crear("h2", "titulo", c.titulo), camino);
+  mostrar(volver, crear("h2", "titulo", c.titulo), crearInsigniaCapitulo(c), camino);
 }
 
 function iniciarLeccion(i) {
