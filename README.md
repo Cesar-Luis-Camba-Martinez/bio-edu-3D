@@ -61,8 +61,6 @@ proyecto/
 ├── poster-1.webp                   Imagen de carga de los modelos
 ├── poster-mitocondria.webp         Imagen de carga de los modelos
 ├── poster-celula-vegetal.webp      Imagen de carga de los modelos
-├── build.ninja                     Automatiza compilación, generación, validación y preguntas
-├── nim/preguntas.nim               Genera preguntas de práctica desde el catálogo
 ├── recorrido.mermaid               Diagrama del recorrido del estudiante
 ```
 
