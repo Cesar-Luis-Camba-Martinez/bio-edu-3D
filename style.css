@@ -216,6 +216,8 @@ h3 { font-size: 1.15rem; }
 .logro-icono { font-size: 2rem; line-height: 1.2; }
 .logro-nombre { font-weight: 800; font-size: .9rem; }
 .logro-desc { font-size: .75rem; color: #6b7280; }
+.insignia-tarjeta { font-size: 1.3rem; line-height: 1; }
+.insignia-capitulo { margin: 12px auto 16px; max-width: 320px; }
 @media (max-width: 600px) {
   .logros-lista { grid-template-columns: 1fr; }
 }
