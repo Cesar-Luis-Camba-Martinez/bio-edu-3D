@@ -1,6 +1,6 @@
 flowchart TD
     A[Inicio: elegir capítulo] --> P{¿Es el primer capítulo o el anterior está completo?}
-    P -- No --> X[Capítulo bloqueado: completa el capítulo anterior]
+    P -- No --> X[Bloqueado: completa el capítulo anterior]
     X --> A
     P -- Sí --> B[Ruta de lecciones]
     B --> C{¿Lección desbloqueada?}
@@ -14,7 +14,8 @@ flowchart TD
     H -- Sí --> I[+XP y lección completada si es la primera vez]
     H -- No --> J[Reintentar sin bono de completar]
     J --> E
-    I --> K{¿Capítulo completo?}
+    I --> K{¿Todas las lecciones del capítulo completadas?}
     K -- No --> B
-    K -- Sí --> M[Desbloquear siguiente capítulo]
-    M --> L[Insignia de capítulo pendiente de implementar]
+    K -- Sí --> L[Insignia de capítulo pendiente de implementar]
+    L --> M[Desbloquear siguiente capítulo]
+    M --> A
