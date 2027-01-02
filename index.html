@@ -12,6 +12,26 @@
   <title>Bio Edu 3D para estudiantes de 1.º BGU Ciencias</title>
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* Pantalla de bienvenida (incluida aquí para que funcione aunque style.css no se actualice) */
+    .bienvenida {
+      position: fixed; inset: 0; z-index: 500;
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px; background: #f4f7fb; font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+      color: #1d2433; text-align: center;
+    }
+    .bienvenida[hidden] { display: none; }
+    .bienvenida-contenido { max-width: 420px; }
+    .bienvenida-logo { width: 140px; height: 140px; object-fit: contain; border-radius: 24px; }
+    .bienvenida h1 { margin: 16px 0 8px; font-size: 1.8rem; }
+    .bienvenida p { color: #4b5563; line-height: 1.5; margin: 0 0 24px; }
+    .bienvenida-boton {
+      background: #58cc02; color: #fff; border: 0; border-bottom: 6px solid #46a302;
+      border-radius: 16px; padding: 14px 40px; cursor: pointer;
+      font: inherit; font-size: 1.1rem; font-weight: 800; text-transform: uppercase;
+    }
+    .bienvenida-boton:active { border-bottom-width: 2px; transform: translateY(4px); }
+  </style>
 </head>
 
 <body>
