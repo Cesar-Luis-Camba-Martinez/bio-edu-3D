@@ -723,6 +723,17 @@ let volverA = () => inicio();
 
 const app = document.getElementById("app");
 const xpEl = document.getElementById("xp");
+const modelado3D = document.getElementById("modelado-3d");
+
+function mostrarModelado3D() {
+  if (modelado3D) modelado3D.hidden = false;
+  app.hidden = true;
+  window.scrollTo(0, 0);
+}
+function ocultarModelado3D() {
+  if (modelado3D) modelado3D.hidden = true;
+  app.hidden = false;
+}
 
 function crear(tag, clase, texto) {
   const n = document.createElement(tag);
@@ -786,6 +797,7 @@ function pintarXP() {
 xpEl.onclick = () => mostrarNiveles();
 
 function mostrar(...nodos) {
+  ocultarModelado3D();
   app.classList.remove("completa");
   app.replaceChildren(...nodos);
   window.scrollTo(0, 0);
@@ -1045,7 +1057,7 @@ function pintarMenuInferior() {
   };
   nav.replaceChildren(
     boton("🏠", "Inicio", inicio),
-    boton("🔥", "Racha", mostrarRacha),
+    boton("🧊", "Modelado 3D", mostrarModelado3D),
     boton("📰", "Novedades", mostrarNovedades),
     boton("⭐", "Avance", mostrarNiveles),
     boton("🏅", "Logro", mostrarListaLogros)
@@ -1539,4 +1551,11 @@ if (viewerVegetal) {
       infoV.hidden = true;
     });
   });
+}
+
+// Pantalla de bienvenida
+const bienvenida = document.getElementById("bienvenida");
+const botonEmpezar = document.getElementById("boton-empezar");
+if (bienvenida && botonEmpezar) {
+  botonEmpezar.addEventListener("click", () => { bienvenida.hidden = true; });
 }
