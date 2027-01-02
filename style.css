@@ -87,6 +87,21 @@ h3 { font-size: 1.15rem; }
 .principal:disabled { background: var(--gris); border-bottom-color: #b9c0cc; cursor: not-allowed; }
 .estrellas { font-size: 2rem; text-align: center; color: #f5b400; letter-spacing: 6px; }
 
+/* Logo de la app */
+.logo-marca {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    vertical-align: middle;
+    margin-right: 8px;
+  }
+.logotipo {
+    display: block;
+    width: min(100%, 560px);
+    height: auto;
+    margin: 12px auto;
+  }
+
 /* Punto blanco sobre el modelo 3D */
 .Hotspot {
   background: #ffffff;
