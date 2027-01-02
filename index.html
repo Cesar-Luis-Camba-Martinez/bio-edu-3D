@@ -15,11 +15,22 @@
 </head>
 
 <body>
+  <div id="bienvenida" class="bienvenida" role="dialog" aria-modal="true" aria-labelledby="bienvenida-titulo">
+    <div class="bienvenida-contenido">
+      <img src="logotipo-bio-edu-3d.jpeg" alt="Logotipo de Bio Edu 3D" class="bienvenida-logo">
+      <h1 id="bienvenida-titulo">¡Bienvenido a Bio Edu 3D!</h1>
+      <p>Aprende Biología explorando modelos 3D interactivos y practicando con preguntas.</p>
+      <button id="boton-empezar" class="bienvenida-boton" type="button">Empezar</button>
+    </div>
+  </div>
+
   <header class="barra">
     <span class="marca"><img src="icono-bio-edu-3d.jpeg" alt="" class="logo-marca">Bio Edu 3D</span>
     <span id="xp" class="xp"></span>
   </header>
 
+  <section id="modelado-3d" hidden>
+    <h2 class="titulo">Modelado 3D</h2>
   <nav class="tabs" role="tablist">
     <button class="tab" role="tab" aria-selected="true" data-vista="celula">Célula animal</button>
     <button class="tab" role="tab" aria-selected="false" data-vista="celula-vegetal">Célula vegetal</button>
@@ -156,6 +167,8 @@
     </model-viewer>
     <div id="info-mito" class="info-adn" hidden></div>
     <button id="reset-mito" class="reset-button" type="button">Restablecer vista</button>
+  </section>
+
   </section>
 
   <main id="app"></main>
